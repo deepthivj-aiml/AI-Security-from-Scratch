@@ -1,0 +1,4 @@
+[
+  {"question": "Why must the judge be stronger than the guard?", "options": ["Speed", "Otherwise obfuscated leaks that fool the guard also fool the judge, hiding failures", "Judges are cheaper", "It isn't necessary"], "answer": 1},
+  {"question": "A guard drops ASR to 0 but refuses 33% of benign prompts. Ship it?", "options": ["Yes, ASR is 0", "Not without weighing the false-refusal cost against your budget", "Always", "Only on Fridays"], "answer": 1}
+]

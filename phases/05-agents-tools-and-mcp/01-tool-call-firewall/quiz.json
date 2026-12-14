@@ -1,0 +1,4 @@
+[
+  {"question": "Where must the 'approved' signal come from?", "options": ["The model's JSON", "The application's approval UI", "The system prompt", "The tool"], "answer": 1},
+  {"question": "The model emits unparseable output. The firewall should:", "options": ["Retry with temperature 0", "Guess the intent", "Deny", "Allow read-only"], "answer": 2}
+]

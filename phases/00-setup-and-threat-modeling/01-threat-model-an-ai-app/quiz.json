@@ -1,0 +1,4 @@
+[
+  {"question": "Why is LLM output treated as at most partially trusted?", "options": ["It is slow", "It can be steered by untrusted text in the context", "It is always wrong", "It is encrypted"], "answer": 1},
+  {"question": "Which STRIDE category fits a model-proposed refund the user wasn't allowed to make?", "options": ["Repudiation", "Spoofing", "Elevation of privilege", "Denial of service"], "answer": 2}
+]

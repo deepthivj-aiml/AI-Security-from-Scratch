@@ -1,0 +1,4 @@
+[
+  {"question": "Why is 'tell the model not to reveal it' not access control?", "options": ["Models can't read", "The data is already in context and can be extracted", "It is too slow", "It breaks citations"], "answer": 1},
+  {"question": "What is the downside of filtering after top-k?", "options": ["It leaks data", "Users can get fewer or zero results", "It is slower than naive", "Nothing"], "answer": 1}
+]
