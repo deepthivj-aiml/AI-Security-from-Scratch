@@ -1,5 +1,5 @@
 {
-  "count": 36,
+  "count": 37,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -245,6 +245,13 @@
       "phase": "11",
       "lesson": "01-attack-success-rate-harness",
       "path": "phases/11-red-teaming-and-evals/01-attack-success-rate-harness/outputs/skill-security-eval-harness.md"
+    },
+    {
+      "name": "skill-guardrail-pipeline-review",
+      "title": "Review an AI Guardrail Pipeline",
+      "phase": "12",
+      "lesson": "01-input-output-guardrail-pipelines",
+      "path": "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines/outputs/skill-guardrail-pipeline-review.md"
     },
     {
       "name": "skill-ai-trace-detection",

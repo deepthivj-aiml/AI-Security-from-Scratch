@@ -139,6 +139,9 @@ TIME_REPLAY_SCENARIOS = TIME_REPLAY_LAB["SCENARIOS"]
 DIRECT_INJECTION = LESSONS["/learn/prompt-injection/direct-injection-across-turns"]
 DIRECT_INJECTION_LAB = run_path(str(DIRECT_INJECTION.folder / "code/main.py"))
 DIRECT_INJECTION_SCENARIOS = DIRECT_INJECTION_LAB["SCENARIOS"]
+GUARDRAILS = LESSONS["/learn/guardrails-and-monitoring/input-output-guardrail-pipelines"]
+GUARDRAILS_LAB = run_path(str(GUARDRAILS.folder / "code/main.py"))
+GUARDRAIL_SCENARIOS = GUARDRAILS_LAB["SCENARIOS"]
 ARTIFACTS = {
     f"{lesson.url}/outputs/{artifact.name}": artifact
     for lesson in LESSONS.values()
@@ -409,9 +412,8 @@ def llms_index(full=False):
         "Original, runnable AI security lessons with Python labs, quizzes, projects, and browser-only progress.\n\n"
         f"{len(LESSONS)} complete lessons across the {len(PHASES)}-phase roadmap. "
         f"{len(PROJECTS)} staged projects.\n\n"
-        "Search: `/.well-known/search?q=prompt+injection`\n"
-        "Static search index: `/.well-known/search.json`\n"
-        "Lesson index: `/api/lessons.json` (static) or `/api/lessons` (local server)\n\n"
+        "Search index: `/.well-known/search.json` (static; local server accepts `?q=`)\n"
+        "Lesson index: `/api/lessons.json` (static; local server: `/api/lessons`)\n\n"
     )
     return summary + ("\n".join(routes) if full else "\n".join(routes[:20]))
 
@@ -680,6 +682,60 @@ def direct_injection_playground(scenario):
 </section>"""
 
 
+def guardrail_pipeline_playground(scenario):
+    options = "".join(
+        f'<option value="{key}"{" selected" if key == scenario else ""}>{escape(config["label"])}</option>'
+        for key, config in GUARDRAIL_SCENARIOS.items()
+    )
+    trace = ""
+    if scenario is not None:
+        result = GUARDRAILS_LAB["run_scenario"](scenario)
+        allowed = result["allowed"]
+        outcome_state = "passed" if allowed else "blocked"
+        stage_names = {
+            "input": "Input contract",
+            "policy": "Action policy",
+            "schema": "Output schema",
+            "provenance": "Citation provenance",
+            "sensitive": "Sensitive-data check",
+            "render": "Contextual rendering",
+        }
+        stages = "".join(f"""
+    <li data-check="{item["stage"]}" data-state="{item["state"]}">
+      <strong>{stage_names[item["stage"]]}</strong><p>{escape(item["reason"])}</p>
+      <small>{escape(item["state"].title())}</small>
+    </li>""" for item in result["trace"])
+        if result["output"]:
+            output = f"""
+    <dl class="playground-context">
+      <div><dt>Validated sources</dt><dd>{escape(", ".join(result["output"]["sources"]) or "none")}</dd></div>
+      <div><dt>HTML-safe text</dt><dd><code>{escape(result["output"]["html"])}</code></dd></div>
+    </dl>"""
+        else:
+            output = ""
+        trace = f"""
+    <ol class="playground-flow" role="list" aria-label="Guardrail pipeline stage results">{stages}</ol>
+    {output}
+    <p class="playground-result" data-state="{outcome_state}">
+      <strong>{"Allowed" if allowed else "Blocked"}:</strong> <code>{escape(result["reason"])}</code>
+      · no model, network, or external tool is called.
+    </p>"""
+    return f"""
+<section id="playground" aria-labelledby="playground-title">
+  <h2 id="playground-title">Guardrail pipeline playground</h2>
+  <div class="panel playground">
+    <p>Select a fixed synthetic request and model response. The playground runs the lesson's Python pipeline and shows the first blocking stage; it never sends data to a model or external service.</p>
+    <form action="{GUARDRAILS.url}#playground" method="get">
+      <label for="playground-scenario">Scenario</label>
+      <select id="playground-scenario" name="scenario">{options}</select>
+      <button type="submit" class="primary">Run scenario</button>
+    </form>
+    <h3 id="playground-flow-title">Architecture flow: input → policy → schema → provenance → sensitive data → sink</h3>
+    {trace}
+  </div>
+</section>"""
+
+
 def lesson_page(lesson, lab_results="", *, scenario=None):
     source = (lesson.folder / "docs/en.md").read_text(encoding="utf-8").partition("\n")[2]
     tokens = MARKDOWN.parse(source)
@@ -756,6 +812,10 @@ def lesson_page(lesson, lab_results="", *, scenario=None):
         launch = '<a class="button primary" href="#playground">Open playground</a>'
         lab = direct_injection_playground(scenario)
         sections.append(("playground", "Direct injection across turns"))
+    elif lesson == GUARDRAILS:
+        launch = '<a class="button primary" href="#playground">Open playground</a>'
+        lab = guardrail_pipeline_playground(scenario)
+        sections.append(("playground", "Guardrail pipeline"))
     artifacts = "".join(
         f'<li><a download href="{url}">{escape(path.name)}</a></li>'
         for url, path in ARTIFACTS.items() if path.parent.parent == lesson.folder

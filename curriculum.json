@@ -1035,6 +1035,38 @@
         "Bind approval to the exact operation, resource, requester, and expiry",
         "Evaluate delayed attacks alongside benign controls and fresh sessions"
       ]
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/04-authorization-models-for-ai-workflows",
+        "phases/04-jailbreaks-and-output-safety/01-output-encoding-across-sinks"
+      ],
+      "tags": [
+        "guardrails",
+        "input-validation",
+        "output-validation",
+        "provenance",
+        "HTML-encoding",
+        "monitoring"
+      ],
+      "objectives": [
+        "Decompose input and output controls into testable pipeline stages",
+        "Fail closed on invalid shape, unsupported actions, and malformed outputs",
+        "Bind citations to the request's authorized retrieval set",
+        "Encode allowed results for their exact output sink"
+      ],
+      "exercises": [
+        "Add per-stage latency budgets and fail-closed timeout behavior",
+        "Measure false positives and benign utility by pipeline stage",
+        "Add tenant-aware source IDs and test isolation",
+        "Emit bounded audit events without sensitive values"
+      ]
     }
   ]
 }

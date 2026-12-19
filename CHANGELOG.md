@@ -4,6 +4,8 @@
 
 - Add a complete Phase 03 lesson on direct prompt injection across turns, with
   an offline lab, tests, quiz, checklist, and fixed-scenario playground.
+- Add the first Phase 12 lesson on layered input and output guardrails, with
+  fail-closed tests and an interactive pipeline trace.
 - Publish the interactive course as a GitHub Pages-compatible static export.
 - Add a runnable quick demo, standards crosswalk, generated roadmap graphic,
   launch assets, and contributor issue forms.

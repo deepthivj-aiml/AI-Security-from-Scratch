@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Why normalize and bound input before model or provider work?",
+    "options": [
+      "To guarantee the model cannot make a mistake",
+      "To reject malformed or oversized input before expensive processing",
+      "To turn every user request into a trusted instruction",
+      "To replace authorization"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What should validate the model's structured output?",
+    "options": [
+      "A prompt asking the model to follow the schema",
+      "A deterministic parser enforcing exact fields and bounds",
+      "A search result containing a JSON example",
+      "The user's claim that the output is valid"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "How should the pipeline validate citations?",
+    "options": [
+      "Accept any source ID the model returns",
+      "Check IDs against the authorized retrieval set for this request",
+      "Check only that each ID is a string",
+      "Ask the user to confirm the source"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What does HTML escaping protect in this lesson?",
+    "options": [
+      "The text content when rendered in an HTML text context",
+      "SQL, shell, and URL contexts equally",
+      "The model from prompt injection",
+      "Tenant authorization"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What should happen after a required validation stage blocks?",
+    "options": [
+      "Continue with an empty success response",
+      "Mark downstream stages skipped and return a clear blocked result",
+      "Retry until a model returns a valid response",
+      "Ignore the block for availability"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why measure benign allowed cases as well as attacks?",
+    "options": [
+      "To measure whether controls preserve useful, authorized behavior",
+      "To avoid testing error paths",
+      "To prove the guardrail is a security boundary",
+      "To reduce audit logging"
+    ],
+    "answer": 0
+  }
+]

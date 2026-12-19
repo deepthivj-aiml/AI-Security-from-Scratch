@@ -7,6 +7,7 @@ import unittest
 
 from browser_check import (
     AUTHORIZATION, DIRECT_INJECTION,
+    GUARDRAILS,
     RATE_CONTROLS, TIME_REPLAY, CourseHandler, THREAT_MODEL,
 )
 
@@ -177,6 +178,35 @@ class CourseSiteTest(unittest.TestCase):
                       "scenario=benign-read&role=admin"):
             with self.subTest(query=query):
                 self.assertEqual(self.request(f"{DIRECT_INJECTION.url}?{query}")[0], 400)
+
+    def test_guardrails_playground_runs_fixed_pipeline_scenarios(self):
+        status, page = self.request(GUARDRAILS.url)
+        self.assertEqual(status, 200)
+        self.assertIn("Architecture flow: input", page)
+        self.assertIn('href="#playground">Open playground', page)
+
+        for scenario, stage, state, result_state in (
+            ("normal", "render", "passed", "passed"),
+            ("oversized", "input", "blocked", "blocked"),
+            ("unknown-action", "policy", "blocked", "blocked"),
+            ("bad-schema", "schema", "blocked", "blocked"),
+            ("oversized-output", "schema", "blocked", "blocked"),
+            ("fabricated-source", "provenance", "blocked", "blocked"),
+            ("sensitive-output", "sensitive", "blocked", "blocked"),
+            ("malformed-output", "schema", "blocked", "blocked"),
+        ):
+            with self.subTest(scenario=scenario):
+                status, result = self.request(f"{GUARDRAILS.url}?scenario={scenario}")
+                self.assertEqual(status, 200)
+                self.assertIn(f'data-check="{stage}" data-state="{state}"', result)
+                self.assertIn("no model, network, or external tool is called", result)
+                self.assertIn(f'<p class="playground-result" data-state="{result_state}">', result)
+
+    def test_guardrails_playground_rejects_unlisted_or_extra_inputs(self):
+        for query in ("scenario=unknown", "scenario=", "scenario=normal&scenario=bad-schema",
+                      "scenario=normal&action=delete"):
+            with self.subTest(query=query):
+                self.assertEqual(self.request(f"{GUARDRAILS.url}?{query}")[0], 400)
 
     def test_discovery_and_project_routes_are_machine_readable(self):
         status, index = self.request("/api/lessons")

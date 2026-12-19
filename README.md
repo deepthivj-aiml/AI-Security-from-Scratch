@@ -4,7 +4,7 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![No API keys](https://img.shields.io/badge/API%20keys-none-brightgreen)
-![36 complete lessons](https://img.shields.io/badge/lessons-36%20complete-2848ce)
+![37 complete lessons](https://img.shields.io/badge/lessons-37%20complete-2848ce)
 
 **Build the AI. Attack the boundaries. Prove the defenses.**
 
@@ -33,7 +33,7 @@ library, and need no API keys, cloud accounts, or GPU.
 
 ## Curriculum
 
-There are **36 complete lessons** across a 20-phase roadmap, including a
+There are **37 complete lessons** across a 20-phase roadmap, including a
 dedicated AI Engineering Foundations phase: tokenizers, embeddings, a neural
 network, attention, RAG, and an agent loop. Security topics span prompt
 injection, authorization, MCP and tool boundaries, RAG, poisoning, adversarial

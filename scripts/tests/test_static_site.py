@@ -16,6 +16,7 @@ class StaticSiteTest(unittest.TestCase):
             self.assertIn('href="/course/course.css"', home)
             self.assertIn('href="/course/catalog"', home)
             self.assertTrue((output / "learn/prompt-injection/direct-injection-across-turns/index.html").is_file())
+            self.assertTrue((output / "learn/guardrails-and-monitoring/input-output-guardrail-pipelines/index.html").is_file())
             checks = (output / "checks/index.html").read_text(encoding="utf-8")
             self.assertIn("cannot execute repository code", checks)
             self.assertTrue((output / ".nojekyll").is_file())
@@ -23,6 +24,9 @@ class StaticSiteTest(unittest.TestCase):
             self.assertIn("other-tenant", playgrounds["/course/learn/security-foundations/authorization-models-for-ai-workflows"])
             self.assertIn("blocked", playgrounds["/course/learn/security-foundations/authorization-models-for-ai-workflows"]["other-tenant"])
             self.assertIn('action="/course/learn/security-foundations/authorization-models-for-ai-workflows', playgrounds["/course/learn/security-foundations/authorization-models-for-ai-workflows"]["other-tenant"])
+            guardrails = playgrounds["/course/learn/guardrails-and-monitoring/input-output-guardrail-pipelines"]
+            self.assertIn("normal", guardrails)
+            self.assertIn("sensitive-output", guardrails)
             static_index = json.loads((output / "api/lessons.json").read_text(encoding="utf-8"))
             self.assertTrue(all(record["url"].startswith("/course/") for record in static_index))
             self.assertIn("https://owner.github.io/course/learn/", (output / "llms-full.txt").read_text(encoding="utf-8"))

@@ -16,6 +16,7 @@ from course_pages import (  # noqa: E402
     learning_paths_page, lesson_page, llms_index, page, project_page,
     projects_page, resources_page, roadmap_page,
     DIRECT_INJECTION, DIRECT_INJECTION_SCENARIOS,
+    GUARDRAILS, GUARDRAIL_SCENARIOS,
 )
 
 
@@ -96,10 +97,8 @@ def build(output, base_path, site_origin):
     (well_known / "search.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
     for name, full in (("llms.txt", False), ("llms-full.txt", True)):
         text = llms_index(full=full).replace("http://127.0.0.1:8765", site_origin + base_path)
-        text = text.replace("/.well-known/search?q=prompt+injection", "/.well-known/search.json")
         text = text.replace("/.well-known/search.json", base_path + "/.well-known/search.json")
         text = text.replace("`/api/lessons.json`", f"`{base_path}/api/lessons.json`")
-        text = text.replace("`/api/lessons` (local server)", "(local API: `/api/lessons`)")
         (output / name).write_text(text, encoding="utf-8")
     site_routes = ["/", "/catalog", "/learning-paths", "/projects", "/roadmap", "/resources",
                    *LESSONS, *(project.url for project in PROJECTS.values())]
@@ -120,6 +119,7 @@ def build(output, base_path, site_origin):
         (RATE_CONTROLS, RATE_CONTROL_SCENARIOS, lambda key: lesson_page(RATE_CONTROLS, scenario=key)),
         (TIME_REPLAY, TIME_REPLAY_SCENARIOS, lambda key: lesson_page(TIME_REPLAY, scenario=key)),
         (DIRECT_INJECTION, DIRECT_INJECTION_SCENARIOS, lambda key: lesson_page(DIRECT_INJECTION, scenario=key)),
+        (GUARDRAILS, GUARDRAIL_SCENARIOS, lambda key: lesson_page(GUARDRAILS, scenario=key)),
     ):
         playgrounds[base_path + lesson.url] = {}
         for scenario in scenarios:

@@ -112,7 +112,7 @@ code, passing tests, a quiz, and a reusable output artifact.
 - ⬜ 07 Reproducible security reports
 
 ## Phase 12 · Guardrails & Monitoring
-- ⬜ 01 Input and output guardrail pipelines
+- ✅ 01 Input and output guardrail pipelines
 - ⬜ 02 Bounded audit logging
 - ⬜ 03 Detection rules for agent actions
 - ⬜ 04 Anomaly detection on usage and cost

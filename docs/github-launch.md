@@ -25,7 +25,7 @@ These are drafts only; this checkout cannot open issues until it has a remote:
 | Phase 05: add poisoned-document canaries | Detect a synthetic canary at ingestion and retrieval without exposing it in answers. |
 | Phase 05: verify citation provenance | Reject fabricated, unauthorized, or mismatched chunk citations. |
 | Phase 06: record evidence for agent tool actions | Link each synthetic action to principal, policy decision, and approval receipt. |
-| Phase 12: build an input/output guardrail pipeline | Test normalization, policy checks, output validation, and fail-closed behavior. |
+| Phase 12: evaluate per-stage guardrail failures | Measure false positives, latency, and allowed utility for each guardrail stage. |
 | Phase 12: add bounded audit logging | Bound event size and retention while omitting secrets and raw sensitive prompts. |
 | Phase 12: detect suspicious agent action sequences | Match a small rule set against synthetic traces and test benign controls. |
 | Phase 07: demonstrate a trigger backdoor in a toy classifier | Measure clean accuracy and trigger success on synthetic data. |

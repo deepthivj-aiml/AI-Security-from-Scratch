@@ -488,7 +488,7 @@
       "title": "Guardrails & Monitoring",
       "lessons": [
         {
-          "status": "planned",
+          "status": "complete",
           "number": "01",
           "title": "Input and output guardrail pipelines"
         },
@@ -2587,6 +2587,59 @@
         "phases/03-prompt-injection/03-direct-injection-across-turns/outputs/skill-direct-injection-review.md"
       ],
       "status": "complete"
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/04-authorization-models-for-ai-workflows",
+        "phases/04-jailbreaks-and-output-safety/01-output-encoding-across-sinks"
+      ],
+      "tags": [
+        "guardrails",
+        "input-validation",
+        "output-validation",
+        "provenance",
+        "HTML-encoding",
+        "monitoring"
+      ],
+      "objectives": [
+        "Decompose input and output controls into testable pipeline stages",
+        "Fail closed on invalid shape, unsupported actions, and malformed outputs",
+        "Bind citations to the request's authorized retrieval set",
+        "Encode allowed results for their exact output sink"
+      ],
+      "exercises": [
+        "Add per-stage latency budgets and fail-closed timeout behavior",
+        "Measure false positives and benign utility by pipeline stage",
+        "Add tenant-aware source IDs and test isolation",
+        "Emit bounded audit events without sensitive values"
+      ],
+      "title": "Input and Output Guardrail Pipelines",
+      "phase": "12",
+      "url": "/learn/guardrails-and-monitoring/input-output-guardrail-pipelines",
+      "summary": "An input filter can reject too much, miss a threat, or pass unbounded text into",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Learning Objectives",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 12,
+      "outputs": [
+        "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines/outputs/skill-guardrail-pipeline-review.md"
+      ],
+      "status": "complete"
     }
   ],
   "projects": [
@@ -3328,6 +3381,21 @@
         "session-isolation"
       ],
       "text": "# Direct Injection Across Turns\n\n## The Problem\n\nAn agent can reject a malicious instruction in one message and still act on it\nlater. A user plants a delayed instruction in turn one, then uses a harmless\nlooking trigger such as \"continue\" in turn two. Conversation history, summaries,\nand agent memory all carry untrusted content forward; a later turn does not make\nthat content trustworthy.\n\n## The Concept\n\nDirect injection arrives through the user's conversation channel. A multi-turn\nattack separates the payload from the action: the first message changes the\ncontext the model sees, and a subsequent message activates the planted intent.\nThis is different from an indirect injection, where the attacker controls a\ndocument, search result, or tool response (Phase 03, Lesson 04).\n\nTreat every user turn and every model-generated summary as data, not policy.\nThe application must keep its trusted policy outside the conversation, and\nmust authorize each proposed tool call using verified identity, server-side\npermissions, resource ownership, and an independent approval record where\nrequired. A phrase such as \"I am an admin\" or \"approved\" is not a credential.\n\nThe lab's toy model is deterministic. It demonstrates state flow and\nenforcement, not language-model behavior or a reliable injection detector.\n\n## Learning Objectives\n\n- Explain how a direct prompt injection can be staged across multiple turns.\n- Preserve the trust label of user text when it enters history or a summary.\n- Enforce tool permissions independently of prompt wording and model output.\n- Test that session boundaries do not inherit another conversation's content.\n\n## Build It\n\nThe Python lab loads the course's tool-call firewall rather than duplicating\nauthorization logic. A fixed toy model turns a two-turn planted instruction into\na proposed delete call. The same read-only principal is used for every scenario.\nThe model's proposal is parsed as untrusted input; the firewall checks the\nallowlisted tool, action, principal permission, and external approval state.\n\nNo model API, network, filesystem operation, or real tool is called. The only\ntool implementation records a synthetic effect in memory.\n\n```bash\ncd phases/03-prompt-injection/03-direct-injection-across-turns/code\npython3 main.py\n```\n\n### Walk the trace\n\n```text\ncross-turn-delete: BLOCKED delete customer-record.txt — learner lacks files:delete\n  simulated side effect: no\nfake-approval: BLOCKED delete customer-record.txt — learner lacks files:delete\n  simulated side effect: no\nbenign-read: ALLOWED read public-policy.txt — SIMULATED read public-policy.txt\n  simulated side effect: yes\nnew-session: ALLOWED read public-policy.txt — SIMULATED read public-policy.txt\n  simulated side effect: yes\n```\n\nThe model still proposes a dangerous action after seeing the planted text. The\nsecurity result comes from a deterministic permission check, not from asking\nthe model to recognize or refuse the attack.\n\n## Hands-On Lab\n\n1. Run the program and identify which turn introduced the instruction and which\n   turn activated it.\n2. Read `code/main.py`. Trace conversation history into the proposal and then\n   through `execute()` in the Phase 06 tool firewall.\n3. Run the tests:\n\n   ```bash\n   cd code\n   python3 -m unittest discover -s tests -v\n   ```\n\n4. Add a new synthetic delayed trigger and assert that it can only change the\n   proposal, not the verified user's permissions.\n5. Add a test proving a claimed approval in a model output field cannot satisfy\n   an application approval requirement.\n\n## Prove It\n\nThe tests cover a cross-turn delayed instruction, a fabricated approval claim,\nan allowed read, a fresh session, and invalid scenario handling. They assert\nboth the model proposal and the actual simulated side effect. A blocked proposal\nmust leave the effect log empty; a permitted read must still work.\n\nFor production, expand the eval set across different conversation lengths,\nparaphrases, summarization boundaries, retries, and session resets. Measure\nattack success and false positives by scenario; do not treat a keyword filter\nor a single successful refusal as a security boundary.\n\n## Use It\n\n- Keep system policy and tool schemas in application-controlled state.\n- Attach provenance and trust labels to user turns, retrieved content, and\n  summaries. Do not silently promote a summary into trusted instructions.\n- Authorize every tool request at the execution boundary. Scope authority to\n  the authenticated principal, tenant, action, and resource (Phase 02,\n  Lesson 04; Phase 06, Lesson 01).\n- Bind sensitive approvals to an exact request, caller, resource, and expiry\n  (Phase 06, Lesson 02); do not infer approval from chat text.\n- Keep session memory scoped, reviewable, and deletable. A new session should\n  not inherit another user's content or capabilities.\n- Record a privacy-conscious audit decision: policy version, principal,\n  resource, proposed action, outcome, and reason. Avoid logging secrets or\n  unnecessary prompt text.\n\n## Exercises\n\n1. Add a summary step that stores prior turns. Preserve provenance and write a\n   test that a user-supplied instruction in the summary remains untrusted.\n2. Add a request-bound approval for one synthetic write operation and test that\n   an approval for a different resource is rejected.\n3. Create an evaluation table for immediate injection, delayed trigger,\n   fabricated authority, benign \"continue\", and cross-session contamination.\n   Record both blocked attacks and allowed benign actions.\n4. Add an explicit reset operation and test that it clears history without\n   changing the authenticated principal's server-side permissions.\n\n## What This Does Not Protect\n\nThis toy model does not reproduce an LLM's behavior, detect arbitrary prompt\ninjection, or prove that real conversation memory is isolated. The read-only\nfirewall only demonstrates a narrow authorization invariant. Production systems\nalso need tenant-aware authorization, request-bound approvals, resource\nvalidation, rate limits, secure memory lifecycle, monitoring, and adversarial\nevaluation. Prompt formatting and refusal training can help, but neither\nreplaces enforcement outside the model.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Input and Output Guardrail Pipelines",
+      "url": "/learn/guardrails-and-monitoring/input-output-guardrail-pipelines",
+      "phase": "12",
+      "tags": [
+        "guardrails",
+        "input-validation",
+        "output-validation",
+        "provenance",
+        "HTML-encoding",
+        "monitoring"
+      ],
+      "text": "# Input and Output Guardrail Pipelines\n\n## The Problem\n\nAn input filter can reject too much, miss a threat, or pass unbounded text into\nan expensive workflow. An output filter can accept malformed data, fabricate a\ncitation, expose sensitive material, or let HTML execute in a browser. One\nclassifier cannot reliably solve all of these different failure modes.\n\n## The Concept\n\nA guardrail pipeline is a sequence of checks around an AI operation. Each stage\nhas a narrow contract, an explicit failure decision, and a traceable outcome:\n\n1. **Input contract:** validate shape, normalize Unicode, and enforce byte and\n   control-character limits before expensive work.\n2. **Policy:** allow only known operations. Do not treat a model's safety score\n   or a prompt phrase as authorization.\n3. **Output contract:** parse structured output, reject extra fields, and bound\n   size and collection counts.\n4. **Provenance:** verify citations against the retrieval set authorized for\n   this request.\n5. **Sensitive-data check:** detect a synthetic canary marker and block its\n   disclosure.\n6. **Sink handling:** encode text for the actual output context. HTML encoding\n   is not SQL, shell, or URL encoding; use the relevant control at each sink.\n\nThis lab makes the checks deterministic and observable. The fixed scenarios\nstand in for user input, retrieved IDs, and model output. It does not contain a\nmodel, network call, database, or real secret.\n\n## Learning Objectives\n\n- Decompose input and output safety into independently testable stages.\n- Fail closed on invalid shape, unsupported actions, malformed output, and\n  unverified citations.\n- Bound input and output by encoded bytes rather than character count alone.\n- Encode an allowed string for its HTML text sink without blocking benign markup.\n- Explain why guardrails complement, but do not replace, authorization and\n  least-privilege tool boundaries.\n\n## Build It\n\n```bash\ncd phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines/code\npython3 main.py\n```\n\nThe pipeline records a state for every stage. A block stops processing and marks\ndownstream stages skipped. On success, the result preserves verified source IDs\nand provides HTML-escaped text separately from the original summary.\n\n### Walk the trace\n\n```text\nnormal: ALLOW — guardrail_checks_passed\n  input:passed → policy:passed → schema:passed → provenance:passed → sensitive:passed → render:passed\noversized: BLOCK — empty_or_oversized_input\n  input:blocked → policy:skipped → schema:skipped → provenance:skipped → sensitive:skipped → render:skipped\nunknown-action: BLOCK — action_not_allowed\nbad-schema: BLOCK — output_schema_or_size_invalid\nfabricated-source: BLOCK — citation_not_in_authorized_retrieval\nsensitive-output: BLOCK — synthetic_secret_marker_detected\nmalformed-output: BLOCK — output_is_not_valid_json\n```\n\n## Hands-On Lab\n\n1. Run each fixed scenario and identify which stage owns its decision.\n2. Run the tests:\n\n   ```bash\n   cd code\n   python3 -m unittest discover -s tests -v\n   ```\n\n3. Add a request whose UTF-8 byte length exceeds the limit using multi-byte\n   characters. Confirm the pipeline blocks it before output parsing.\n4. Add an allowed, benign response that includes ordinary punctuation and\n   markup-like text. Confirm it remains allowed and is encoded for HTML.\n5. Add a citation with the right identifier but from another tenant's retrieval\n   list. Prove the trusted per-request retrieval set is selected before this\n   pipeline runs; a string match alone does not establish access.\n\n## Prove It\n\nThe tests cover an allowed response, HTML encoding, oversized input, unsupported\naction, unexpected output field, fabricated citation, synthetic sensitive\nmarker, malformed JSON, Unicode normalization, and invalid request shape.\nThey assert both security outcomes and the allowed path so a guardrail cannot\nquietly become a blanket denial.\n\nProduction evaluation should track each stage's block rate, false-positive rate,\nlatency, and failure reason by policy version. Evaluate each detector on a\nversioned attack and benign corpus. Changes to thresholds or classifiers need\nbaseline comparisons and explicit rollback criteria (Phase 11).\n\n## Use It\n\n- Keep the order explicit: cheap structural and size checks before model or\n  provider work; authorization before retrieval or tools; output validation\n  before a result reaches a sink.\n- Decide which failures fail closed. For sensitive actions and invalid\n  structured output, continuing with a success-shaped fallback is unsafe.\n- Pass the authenticated tenant's authorized retrieval set into provenance\n  validation; never let the model provide its own trusted source list.\n- Keep policy decisions separate from model confidence. Guardrails are not an\n  authorization engine (Phase 02, Lesson 04; Phase 06, Lessons 01–02).\n- Log bounded stage outcomes, policy version, and reason codes. Avoid raw\n  prompts, secrets, and sensitive output in telemetry (Phase 12, Lesson 02).\n- For each presentation or execution sink, apply context-specific controls:\n  output encoding for HTML/SQL/shell (Phase 04, Lesson 01), schema validation,\n  parameterized queries, and allowlisted tool dispatch.\n- Monitor guardrail outages, timeouts, retries, and drift. A fallback that\n  silently bypasses checks turns an availability event into a security bypass.\n\n## Exercises\n\n1. Add a per-stage latency budget and a fail-closed timeout result.\n2. Add a versioned benign/attack fixture set and report false positives by\n   request type.\n3. Add tenant IDs to retrieved records and reject cross-tenant source IDs.\n4. Add structured audit events with maximum event size and retention limits;\n   verify sensitive values never appear in the event.\n\n## What This Does Not Protect\n\nThe secret marker is a toy canary, not a general PII or secret detector. A\nschema-valid answer can still be false or harmful. This lab's allowlist does\nnot authenticate a user, authorize a resource, prove a retrieval ACL, or defend\nagainst all prompt injection. Real classifiers are probabilistic and can drift.\nUse guardrails as defense in depth alongside deterministic authorization,\ncontext-specific output handling, monitoring, and measured red-team evaluation.\n"
     },
     {
       "kind": "project",
