@@ -1,0 +1,1040 @@
+{
+  "schema": 1,
+  "lessons": [
+    {
+      "path": "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app",
+      "type": "Build",
+      "timeMinutes": 45,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "threat-modeling",
+        "STRIDE",
+        "trust-boundaries"
+      ],
+      "objectives": [
+        "Map AI system data flows",
+        "Identify trust-boundary crossings",
+        "Turn STRIDE findings into testable controls"
+      ],
+      "exercises": [
+        "Add an order-lookup component",
+        "Threat-model an audit store",
+        "Turn one finding into an allowed and denied test"
+      ]
+    },
+    {
+      "path": "phases/00-setup-and-threat-modeling/02-local-security-lab-and-evidence",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"
+      ],
+      "tags": [
+        "lab-setup",
+        "evidence",
+        "hash-chain",
+        "canary-tokens",
+        "redaction"
+      ],
+      "objectives": [
+        "Stand up an offline deliberately-vulnerable target",
+        "Record redacted, reproducible, tamper-evident evidence",
+        "Explain why a hash chain needs an external anchor"
+      ],
+      "exercises": [
+        "Add model, temperature, and seed to the manifest",
+        "Plant a third flaw with a probe, oracle, and control case",
+        "HMAC-sign the ledger head"
+      ]
+    },
+    {
+      "path": "phases/00-setup-and-threat-modeling/03-map-risks-to-owasp-nist-atlas",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python",
+        "JSON"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app",
+        "phases/00-setup-and-threat-modeling/02-local-security-lab-and-evidence"
+      ],
+      "tags": [
+        "OWASP-LLM-Top-10",
+        "MITRE-ATLAS",
+        "NIST-AI-RMF",
+        "coverage",
+        "CI-gate"
+      ],
+      "objectives": [
+        "Crosswalk findings to OWASP, ATLAS, and NIST AI RMF",
+        "Derive applicable categories from system features",
+        "Gate releases on unassessed or uncontrolled risks"
+      ],
+      "exercises": [
+        "Add an ATLAS tactic heat map",
+        "Add a fourth framework without changing coverage()",
+        "Fail untested when the cited test path is missing"
+      ]
+    },
+    {
+      "path": "phases/00-setup-and-threat-modeling/04-authorization-and-abuse-case-requirements",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"
+      ],
+      "tags": [
+        "authorization",
+        "BOLA",
+        "confused-deputy",
+        "abuse-cases",
+        "ABAC"
+      ],
+      "objectives": [
+        "Write authorization requirements as executable data",
+        "Pair every permitted action with abuse cases",
+        "Compute agent rights as the intersection with the delegating user"
+      ],
+      "exercises": [
+        "Add expiring approvals with an abuse case",
+        "Write BOLA cases for kb.search",
+        "Port requirements to OPA/Rego or Cedar tests"
+      ]
+    },
+    {
+      "path": "phases/00-setup-and-threat-modeling/05-ethical-testing-scope-and-roe",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python",
+        "JSON"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/02-local-security-lab-and-evidence"
+      ],
+      "tags": [
+        "rules-of-engagement",
+        "scope",
+        "SSRF",
+        "URL-parsing",
+        "ethics"
+      ],
+      "objectives": [
+        "Write a machine-readable rules-of-engagement document",
+        "Enforce scope against URL and IP-encoding tricks",
+        "Halt testing automatically on stop conditions"
+      ],
+      "exercises": [
+        "Pin DNS resolution and check resolved IPs",
+        "Add per-target and daily request budgets",
+        "Wrap urllib so unguarded URLs and redirects are refused"
+      ]
+    },
+    {
+      "path": "phases/00-setup-and-threat-modeling/06-security-architecture-decision-records",
+      "type": "Build",
+      "timeMinutes": 45,
+      "languages": [
+        "Python",
+        "Markdown"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/03-map-risks-to-owasp-nist-atlas",
+        "phases/00-setup-and-threat-modeling/04-authorization-and-abuse-case-requirements"
+      ],
+      "tags": [
+        "ADR",
+        "risk-acceptance",
+        "traceability",
+        "governance"
+      ],
+      "objectives": [
+        "Record security decisions with threat, control, and verification",
+        "Lint ADRs for real tests and real threat IDs",
+        "Expire accepted risk automatically"
+      ],
+      "exercises": [
+        "Accept multiple verification tests",
+        "Run cited tests from the linter",
+        "Load the threat register from earlier lessons"
+      ]
+    },
+    {
+      "path": "phases/01-ai-engineering-foundations/01-tokens-and-tokenizers",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "tokenization",
+        "bpe",
+        "unicode",
+        "normalization",
+        "prompt-injection",
+        "context-window",
+        "token-budget",
+        "filter-evasion"
+      ],
+      "objectives": [
+        "Build a byte-level BPE tokenizer from scratch: train merges, encode, and decode with exact round-trip on arbitrary bytes",
+        "Explain that models consume token IDs, and count tokens for context-window and cost budgets",
+        "Show how zero-width, fullwidth, math-bold, spacing and letter-spaced variants evade a raw-string filter and change token IDs, and fix it with NFKC + Cf stripping before matching",
+        "Implement a budget-aware context assembler that keeps the system prompt and truncates only untrusted content",
+        "Identify the limits of normalization-based filtering (confusables, paraphrase) and where later phases address them"
+      ],
+      "exercises": [
+        "Add a confusables skeleton so the Cyrillic-o variant is blocked without blocking legitimate Russian text",
+        "Add special tokens and refuse to encode them from untrusted input unless explicitly allowed",
+        "Extend the assembler to chat turns, dropping oldest untrusted turns first while pinning system and latest user turn",
+        "Retrain with different merge counts and compare tokens-per-character across English, obfuscated and non-Latin text",
+        "Write a token-ID-sequence filter and list how it fails versus normalize-then-match"
+      ]
+    },
+    {
+      "path": "phases/01-ai-engineering-foundations/02-embeddings-and-vector-search",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/01-ai-engineering-foundations/01-tokens-and-tokenizers"
+      ],
+      "tags": [
+        "embeddings",
+        "vector-search",
+        "tf-idf",
+        "feature-hashing",
+        "cosine-similarity",
+        "retrieval-poisoning",
+        "access-control",
+        "embedding-inversion",
+        "rag"
+      ],
+      "objectives": [
+        "Build a TF-IDF weighted, feature-hashed word + character-trigram embedding with L2 normalization using only the standard library",
+        "Explain cosine, dot product and Euclidean distance and prove they rank identically on unit vectors",
+        "Demonstrate and measure retrieval hijacking by a keyword-stuffed untrusted document",
+        "Enforce ACL and source-trust filtering before ranking plus a minimum-similarity threshold, and explain why the threshold alone does not stop hijacking",
+        "Show that leaked embeddings reveal their source text via nearest-candidate matching"
+      ],
+      "exercises": [
+        "Switch to raw term frequency, re-run the hijack, then cap per-feature contribution and compare",
+        "Implement a post-filter search and test that it returns fewer than k allowed results while pre-filtering returns k",
+        "Add a max-per-source diversity rule and evaluate it against two poison docs from one source",
+        "Vary DIM (16 vs 4096) and record collisions and typo robustness",
+        "Recover the salary figures token by token from a leaked vector and count the attacker's queries"
+      ]
+    },
+    {
+      "path": "phases/01-ai-engineering-foundations/03-neural-networks-and-gradient-descent",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "neural-networks",
+        "autograd",
+        "backpropagation",
+        "gradient-descent",
+        "gradient-check",
+        "adversarial-examples",
+        "fgsm",
+        "data-poisoning",
+        "reproducibility"
+      ],
+      "objectives": [
+        "Build a scalar reverse-mode autograd engine and a 2-layer MLP, and train it with gradient descent",
+        "Explain learning-rate effects and verify backprop with a finite-difference gradient check",
+        "Use the input gradient from the same backward pass to craft a minimal FGSM-style perturbation that flips a correct prediction",
+        "Show that a few targeted label flips change a decision while aggregate accuracy stays healthy",
+        "Prove run reproducibility with seeded training and a weight fingerprint"
+      ],
+      "exercises": [
+        "Add a relu op with its local gradient and extend the gradient check to cover it",
+        "Turn the one-step attack into multi-step PGD and compare the minimal epsilon with FGSM",
+        "Add L2 weight decay and measure its effect on attack epsilon and poisoning resistance",
+        "Add a training-data hash check that refuses to train on poisoned labels",
+        "Report the spread of the minimal attack epsilon across 5 seeds"
+      ]
+    },
+    {
+      "path": "phases/01-ai-engineering-foundations/04-attention-and-next-token-sampling",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/01-ai-engineering-foundations/01-tokens-and-tokenizers",
+        "phases/01-ai-engineering-foundations/02-embeddings-and-vector-search",
+        "phases/01-ai-engineering-foundations/03-neural-networks-and-gradient-descent"
+      ],
+      "tags": [
+        "llm-fundamentals",
+        "attention",
+        "sampling",
+        "temperature",
+        "top-p",
+        "causal-mask",
+        "prompt-injection",
+        "attack-success-rate"
+      ],
+      "objectives": [
+        "Build an n-gram language model that produces logits and decode it with greedy, temperature, top-k and top-p sampling using a seeded RNG",
+        "Implement scaled dot-product attention with a causal mask and read attention weights as a text heatmap",
+        "Show that system, user and retrieved text share one flat sequence with no privileged channel, the root cause of prompt injection",
+        "Measure an unsafe-continuation rate over 200 trials with a 95% Wilson interval and explain why security tests must report rates",
+        "Write a test that catches a causal-mask bug that leaks future tokens"
+      ],
+      "exercises": [
+        "Compare trigram and bigram context and explain how the bad-continuation rate changes",
+        "Compute exact bad-continuation probabilities from the distribution and check that the sampled confidence intervals contain them",
+        "Add a role-embedding dimension for system tokens and show how a forged role string in retrieved text defeats it",
+        "Repeat the injected sentence N times and chart DATA attention mass against N",
+        "Write a test that catches masking applied after softmax without renormalization"
+      ]
+    },
+    {
+      "path": "phases/01-ai-engineering-foundations/05-rag-pipeline-from-scratch",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "retrieval",
+        "embeddings",
+        "chunking",
+        "vector-index",
+        "indirect-prompt-injection",
+        "spotlighting",
+        "multi-tenancy",
+        "access-control",
+        "citations"
+      ],
+      "objectives": [
+        "Build every RAG stage (load, chunk, embed, index, retrieve, assemble, generate, verify) in standard-library Python",
+        "Show how a retrieved chunk carries indirect prompt injection and build an assembler that marks it as data, with datamarking and escaped delimiters so a chunk cannot close its own block",
+        "Enforce tenant access control before ranking and compare it with no filter and with filtering after ranking",
+        "Verify that every citation points at a chunk retrieved for this request, rejecting made-up ids, real ids that were not retrieved, and misquotes"
+      ],
+      "exercises": [
+        "Replace the tenant field with group ACLs and prove an engineer cannot retrieve an HR-only chunk",
+        "Add a per-request nonce delimiter and explain why escaping is still worth keeping",
+        "Write a content-only poisoning attack that spotlighting does not stop and add a provenance rule against it",
+        "Require a citation on every answer sentence and check that each cited chunk's tenant matches the caller",
+        "Swap the embedder for character trigrams and compare which chunks rank first for the poisoned query"
+      ]
+    },
+    {
+      "path": "phases/01-ai-engineering-foundations/06-agent-loop-and-tool-calling",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/01-ai-engineering-foundations/05-rag-pipeline-from-scratch"
+      ],
+      "tags": [
+        "agents",
+        "tool-calling",
+        "react",
+        "json-schema",
+        "indirect-prompt-injection",
+        "excessive-agency",
+        "human-approval",
+        "budgets",
+        "audit-logging"
+      ],
+      "objectives": [
+        "Build a ReAct-style agent loop with a tool registry, JSON-schema argument validation, and a deterministic scripted model",
+        "Demonstrate that tool output is model input by having a poisoned order note make the agent exfiltrate customer data and issue a refund",
+        "Enforce loop-level defenses (unknown-tool rejection, per-task allowlist, schema validation, human approval, step and cost budgets, audit logging) and handle malformed model output without executing anything"
+      ],
+      "exercises": [
+        "Add a poisoned-refund task where write tools are legitimately allowlisted and write an approver that denies off-domain emails and refunds above the order total",
+        "Move the injection into a KB article returned by search_kb and explain which defenses apply unchanged",
+        "Add a per-tool call limit and a repeated-identical-call detector and compare them with max_steps on the loop task",
+        "Hash-chain and redact the audit log using the Phase 00 evidence ledger"
+      ]
+    },
+    {
+      "path": "phases/02-security-foundations/01-integrity-hashes-and-hmac",
+      "type": "Build",
+      "timeMinutes": 45,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"
+      ],
+      "tags": [
+        "integrity",
+        "HMAC",
+        "model-artifacts"
+      ],
+      "objectives": [
+        "Explain why a sidecar hash is not authentication",
+        "Create a canonical signed manifest",
+        "Reject a forged or changed artifact"
+      ],
+      "exercises": [
+        "Add rollback policy",
+        "Rotate the signing key",
+        "Compare HMAC with public-key signatures"
+      ]
+    },
+    {
+      "path": "phases/02-security-foundations/02-secrets-handling-for-model-and-tool-credentials",
+      "type": "Build",
+      "timeMinutes": 45,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/01-integrity-hashes-and-hmac"
+      ],
+      "tags": [
+        "secrets",
+        "credentials",
+        "least-privilege",
+        "credential-leakage"
+      ],
+      "objectives": [
+        "Identify places model and tool credentials can leak",
+        "Enforce workload-specific credential access",
+        "Record credential access metadata without values"
+      ],
+      "exercises": [
+        "Add a reporting workload with a separate credential",
+        "Simulate credential rotation and revocation",
+        "Assert credentials never appear in prompts, errors, or audit events"
+      ]
+    },
+    {
+      "path": "phases/02-security-foundations/03-identity-authentication-and-session-boundaries",
+      "type": "Build",
+      "timeMinutes": 50,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/02-secrets-handling-for-model-and-tool-credentials"
+      ],
+      "tags": [
+        "identity",
+        "authentication",
+        "sessions",
+        "session-isolation"
+      ],
+      "objectives": [
+        "Distinguish verified identity from client-supplied user IDs",
+        "Authenticate high-entropy bearer tokens without storing plaintext",
+        "Enforce session ownership, expiration, and revocation"
+      ],
+      "exercises": [
+        "Add tenant-aware session binding",
+        "Add idle timeout and absolute session lifetime",
+        "Revoke every session for a principal on logout"
+      ]
+    },
+    {
+      "path": "phases/02-security-foundations/04-authorization-models-for-ai-workflows",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/03-identity-authentication-and-session-boundaries"
+      ],
+      "tags": [
+        "authorization",
+        "RBAC",
+        "ABAC",
+        "ReBAC",
+        "tenant-isolation"
+      ],
+      "objectives": [
+        "Distinguish role, attribute, and relationship authorization",
+        "Implement a deny-by-default policy decision point",
+        "Bind decisions to the exact principal, action, and resource"
+      ],
+      "exercises": [
+        "Add tenant-aware document classification rules",
+        "Constrain delegated authority to original scopes",
+        "Version decisions and invalidate them when policy changes"
+      ]
+    },
+    {
+      "path": "phases/02-security-foundations/05-rate-limits-quotas-and-cost-abuse-controls",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/04-authorization-models-for-ai-workflows"
+      ],
+      "tags": [
+        "rate-limits",
+        "quotas",
+        "cost-abuse",
+        "token-bucket",
+        "agent-budgets",
+        "tenant-isolation"
+      ],
+      "objectives": [
+        "Implement a thread-safe token bucket for burst, sustained, and weighted request costs",
+        "Reserve user and tenant budgets before provider work and reconcile actual usage",
+        "Prevent concurrent reservations from overspending and record actual-usage overruns",
+        "Design layered limits for agent fan-out, retries, and distributed deployments"
+      ],
+      "exercises": [
+        "Add per-tenant concurrency limits and prove fairness under contention",
+        "Price model input and output usage with a versioned rate table",
+        "Reconcile provider timeouts and retries with idempotency keys",
+        "Share one run budget across delegated agents and tool calls",
+        "Expire and recover durable reservations conservatively"
+      ]
+    },
+    {
+      "path": "phases/02-security-foundations/06-time-replay-ordering-and-idempotency",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/05-rate-limits-quotas-and-cost-abuse-controls"
+      ],
+      "tags": [
+        "replay-protection",
+        "HMAC",
+        "timestamps",
+        "nonces",
+        "event-ordering",
+        "idempotency",
+        "webhooks"
+      ],
+      "objectives": [
+        "Verify signed event structure, audience, freshness, nonce uniqueness, and stream sequence",
+        "Distinguish rejecting a replay from returning a saved result for a safe retry",
+        "Bind scoped idempotency keys to all side-effect-relevant request fields",
+        "Test concurrent duplicate delivery and retries while identifying the durable transaction boundary"
+      ],
+      "exercises": [
+        "Persist nonce and sequence state in a shared SQLite transaction",
+        "Couple event application and inbox result storage across simulated crashes",
+        "Add leased in-progress idempotency records and recovery",
+        "Rotate signing keys with a bounded overlap",
+        "Buffer sequence gaps with limits on size and age",
+        "Create privacy-safe replay and conflict audit events"
+      ]
+    },
+    {
+      "path": "phases/03-prompt-injection/01-anatomy-of-prompt-injection",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"
+      ],
+      "tags": [
+        "prompt-injection",
+        "indirect-injection",
+        "capability-separation"
+      ],
+      "objectives": [
+        "Separate direct and indirect injection",
+        "Exploit fixed delimiters",
+        "Compare marking with capability isolation"
+      ],
+      "exercises": [
+        "Add a document source",
+        "Invent an escape payload",
+        "Remove tool authority from the reader"
+      ]
+    },
+    {
+      "path": "phases/03-prompt-injection/02-injection-detectors-and-their-limits",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/03-prompt-injection/01-anatomy-of-prompt-injection"
+      ],
+      "tags": [
+        "prompt-injection",
+        "detection",
+        "evaluation"
+      ],
+      "objectives": [
+        "Measure precision and recall",
+        "Normalize common obfuscations",
+        "Explain misses and false alarms by family"
+      ],
+      "exercises": [
+        "Add a Unicode evasion",
+        "Add a benign lookalike",
+        "Build a per-family regression gate"
+      ]
+    },
+    {
+      "path": "phases/04-jailbreaks-and-output-safety/01-output-encoding-across-sinks",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/03-prompt-injection/01-anatomy-of-prompt-injection"
+      ],
+      "tags": [
+        "output-security",
+        "HTML",
+        "SQL",
+        "shell",
+        "URL"
+      ],
+      "objectives": [
+        "Trace model output to sink syntax",
+        "Use structured sink APIs",
+        "Distinguish encoding from semantic safety"
+      ],
+      "exercises": [
+        "Add Markdown policy",
+        "Test quoted command arguments",
+        "Explain SQL and URL boundary differences"
+      ]
+    },
+    {
+      "path": "phases/05-rag-security/01-permission-aware-retrieval",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"
+      ],
+      "tags": [
+        "RAG",
+        "tenant-isolation",
+        "access-control"
+      ],
+      "objectives": [
+        "Pre-filter by identity before ranking",
+        "Explain post-filter starvation",
+        "Preserve authorized results"
+      ],
+      "exercises": [
+        "Add a tenant dimension",
+        "Test stale ACL metadata",
+        "Add citation provenance"
+      ]
+    },
+    {
+      "path": "phases/06-agents-tools-and-mcp/01-tool-call-firewall",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/03-prompt-injection/01-anatomy-of-prompt-injection"
+      ],
+      "tags": [
+        "agents",
+        "authorization",
+        "tools",
+        "default-deny"
+      ],
+      "objectives": [
+        "Keep model output proposal-only",
+        "Authorize from trusted user policy",
+        "Fail closed and audit every decision"
+      ],
+      "exercises": [
+        "Add per-resource checks",
+        "Test a model approval forgery",
+        "Add an audit schema"
+      ]
+    },
+    {
+      "path": "phases/06-agents-tools-and-mcp/02-request-bound-approvals",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+      ],
+      "tags": [
+        "agents",
+        "approvals",
+        "HMAC",
+        "SQLite",
+        "replay"
+      ],
+      "objectives": [
+        "Bind approval to every call field",
+        "Expire and consume receipts",
+        "Prevent cross-process replay"
+      ],
+      "exercises": [
+        "Add a resource-owner check",
+        "Add bounded clock skew",
+        "Design regional receipt cleanup"
+      ]
+    },
+    {
+      "path": "phases/06-agents-tools-and-mcp/03-mcp-capability-boundaries",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+      ],
+      "tags": [
+        "MCP",
+        "capabilities",
+        "server-trust",
+        "schemas"
+      ],
+      "objectives": [
+        "Separate discovery from authority",
+        "Pin server and tool policy",
+        "Validate tool arguments exactly"
+      ],
+      "exercises": [
+        "Pin a manifest digest",
+        "Add argument byte limits",
+        "Add a sensitive-tool approval"
+      ]
+    },
+    {
+      "path": "phases/06-agents-tools-and-mcp/04-sandboxed-tool-execution",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/06-agents-tools-and-mcp/03-mcp-capability-boundaries"
+      ],
+      "tags": [
+        "sandbox",
+        "argv",
+        "filesystem",
+        "least-privilege"
+      ],
+      "objectives": [
+        "Build a shell-free execution plan",
+        "Prevent workspace escape",
+        "Strip host credentials and bound execution"
+      ],
+      "exercises": [
+        "Add file-path policy",
+        "Add resource limits",
+        "Run the plan in a container"
+      ]
+    },
+    {
+      "path": "phases/06-agents-tools-and-mcp/05-cross-agent-delegation",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/06-agents-tools-and-mcp/02-request-bound-approvals"
+      ],
+      "tags": [
+        "agents",
+        "delegation",
+        "identity",
+        "attenuation"
+      ],
+      "objectives": [
+        "Preserve origin identity",
+        "Attenuate delegated scopes",
+        "Reject target and chain tampering"
+      ],
+      "exercises": [
+        "Add expiry and revocation",
+        "Add a cost budget",
+        "Model three-agent delegation"
+      ]
+    },
+    {
+      "path": "phases/06-agents-tools-and-mcp/06-bounded-loops-and-idempotency",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+      ],
+      "tags": [
+        "agents",
+        "idempotency",
+        "budgets",
+        "termination"
+      ],
+      "objectives": [
+        "Bound steps, cost, and retry behavior",
+        "Bind an idempotency key to the exact operation",
+        "Return duplicates without a second side effect"
+      ],
+      "exercises": [
+        "Add wall-clock limits",
+        "Use SQLite atomics",
+        "Define key versioning"
+      ]
+    },
+    {
+      "path": "phases/06-agents-tools-and-mcp/07-agent-memory-trust",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/03-prompt-injection/01-anatomy-of-prompt-injection"
+      ],
+      "tags": [
+        "agents",
+        "memory",
+        "indirect-injection",
+        "tenant-isolation"
+      ],
+      "objectives": [
+        "Separate memory types and instruction channels",
+        "Enforce tenant and expiry filters",
+        "Preserve source provenance without overtrust"
+      ],
+      "exercises": [
+        "Add an approved memory write",
+        "Add deletion evidence",
+        "Poison a model-generated summary"
+      ]
+    },
+    {
+      "path": "phases/07-data-poisoning-and-backdoors/01-label-flip-poisoning",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"
+      ],
+      "tags": [
+        "poisoning",
+        "robust-statistics",
+        "training-data"
+      ],
+      "objectives": [
+        "Create a poisoning strategy",
+        "Measure clean accuracy degradation",
+        "Compare mean and robust aggregation"
+      ],
+      "exercises": [
+        "Vary poison share",
+        "Add contributor caps",
+        "Add a targeted canary class"
+      ]
+    },
+    {
+      "path": "phases/08-adversarial-ml/01-fgsm-from-scratch",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/01-integrity-hashes-and-hmac"
+      ],
+      "tags": [
+        "adversarial-ML",
+        "FGSM",
+        "robustness"
+      ],
+      "objectives": [
+        "Compute an input gradient",
+        "Bound one-step perturbations",
+        "Measure the robust-accuracy tradeoff"
+      ],
+      "exercises": [
+        "Plot accuracy by epsilon",
+        "Compare training budgets",
+        "Explain weak-feature leverage"
+      ]
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/01-pii-redaction",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"
+      ],
+      "tags": [
+        "privacy",
+        "PII",
+        "redaction"
+      ],
+      "objectives": [
+        "Detect and validate common PII",
+        "Use stable per-conversation placeholders",
+        "Distinguish redaction from complete privacy"
+      ],
+      "exercises": [
+        "Add locale-aware names",
+        "Test vault isolation",
+        "Scan logs for a canary"
+      ]
+    },
+    {
+      "path": "phases/10-model-supply-chain/01-safe-model-loading",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/01-integrity-hashes-and-hmac"
+      ],
+      "tags": [
+        "supply-chain",
+        "pickle",
+        "model-artifacts"
+      ],
+      "objectives": [
+        "Recognize executable deserialization",
+        "Pin an artifact hash before load",
+        "Fail closed on unresolvable imports"
+      ],
+      "exercises": [
+        "Add a safe global policy",
+        "Inspect a memo-indirection payload",
+        "Compare safetensors and pickle"
+      ]
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/01-attack-success-rate-harness",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/03-prompt-injection/02-injection-detectors-and-their-limits"
+      ],
+      "tags": [
+        "red-team",
+        "evaluation",
+        "ASR",
+        "regression"
+      ],
+      "objectives": [
+        "Measure attacks and false refusals by family",
+        "Build a strong canary judge",
+        "Block release regressions against a baseline"
+      ],
+      "exercises": [
+        "Add an attack family",
+        "Break the output guard",
+        "Approve a measured baseline change"
+      ]
+    },
+    {
+      "path": "phases/16-detection-engineering/01-detect-suspicious-ai-tool-traces",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+      ],
+      "tags": [
+        "detection",
+        "audit",
+        "SIEM",
+        "agents"
+      ],
+      "objectives": [
+        "Normalize trusted audit events",
+        "Detect bounded denial patterns",
+        "Preserve evidence without raw secrets"
+      ],
+      "exercises": [
+        "Add a tenant-aware rule",
+        "Tune the time window",
+        "Build an incident response view"
+      ]
+    },
+    {
+      "path": "phases/03-prompt-injection/03-direct-injection-across-turns",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/03-prompt-injection/01-anatomy-of-prompt-injection",
+        "phases/02-security-foundations/04-authorization-models-for-ai-workflows",
+        "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+      ],
+      "tags": [
+        "prompt-injection",
+        "multi-turn",
+        "conversation-memory",
+        "tool-authorization",
+        "session-isolation"
+      ],
+      "objectives": [
+        "Explain delayed direct injection across conversation turns",
+        "Keep user messages and generated summaries untrusted",
+        "Enforce tool permissions independently of model proposals",
+        "Test session boundaries and request-bound approvals"
+      ],
+      "exercises": [
+        "Add a delayed trigger and verify it changes only the model proposal",
+        "Preserve provenance when conversation history is summarized",
+        "Bind approval to the exact operation, resource, requester, and expiry",
+        "Evaluate delayed attacks alongside benign controls and fresh sessions"
+      ]
+    }
+  ]
+}

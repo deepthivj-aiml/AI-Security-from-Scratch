@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What does a valid HMAC on a request prove by itself?",
+    "options": [
+      "The request is fresh and has never been delivered before",
+      "The signed bytes match and were produced by a holder of the shared key",
+      "The request is in the correct sequence for its resource",
+      "The side effect will execute exactly once across all services"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why is a timestamp window insufficient as the only replay defense?",
+    "options": [
+      "A timestamp cannot be signed",
+      "A captured message can be replayed while still inside the accepted window",
+      "Timestamps always reveal the user's identity",
+      "A timestamp automatically guarantees event ordering"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which is the correct behavior for an exact retry with the same scoped idempotency key and request?",
+    "options": [
+      "Run the side effect again and replace the saved result",
+      "Return the stored result without repeating the side effect",
+      "Reject it as a nonce replay in every case",
+      "Treat it as a new operation if enough time has passed"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Sequence 9 arrives when sequence 8 is expected. What is the safe default?",
+    "options": [
+      "Apply sequence 9 and discard sequence 8 if it arrives later",
+      "Detect the gap and buffer, retry, or quarantine according to an explicit policy",
+      "Rewrite sequence 9 to sequence 8",
+      "Accept it if its HMAC is valid"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What must be bound to an idempotency key to prevent changed-request reuse?",
+    "options": [
+      "Only the HTTP status code",
+      "A fingerprint of the authenticated scope and all side-effect-relevant request fields",
+      "Only the request timestamp",
+      "The model's natural-language explanation"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why is 'exactly once' not a transport guarantee?",
+    "options": [
+      "Networks and queues may redeliver; durable deduplication and atomic effects are needed to make retries safe",
+      "HMAC always changes between deliveries",
+      "Sequence numbers prevent clients from retrying",
+      "Idempotency keys work only for database reads"
+    ],
+    "answer": 0
+  }
+]

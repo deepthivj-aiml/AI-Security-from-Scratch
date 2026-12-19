@@ -1,0 +1,8 @@
+[
+  {"question": "Which request creates the same idempotency key?", "options": ["Only an exact user/tool/action/resource/body match", "Any request to the same tool", "Any request from the same user", "Any request today"], "answer": 0},
+  {"question": "Should duplicate requests be budgeted?", "options": ["No", "Yes; loops must be bounded even when returning cached results", "Only on production", "Only if the tool is read-only"], "answer": 1},
+  {"question": "What makes a production store different from this demo?", "options": ["It uses atomic durable insert-or-get", "It permits hash changes", "It ignores the body", "It trusts model output"], "answer": 0},
+  {"question": "A retry storm exhausts which kind of limit?", "options": ["Only font size", "Retry and total cost/step budgets", "Schema version", "Source map"], "answer": 1},
+  {"question": "Can the same key safely represent two different operation semantics?", "options": ["Yes", "No; include a canonical semantic version", "Only if the body is small", "Only for reads"], "answer": 1},
+  {"question": "When should the budget be checked?", "options": ["After infinite retries", "Before every attempted step and side effect", "Only by a human", "Never for duplicates"], "answer": 1}
+]

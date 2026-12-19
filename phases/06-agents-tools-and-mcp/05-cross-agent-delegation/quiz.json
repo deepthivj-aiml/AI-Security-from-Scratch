@@ -1,0 +1,8 @@
+[
+  {"question": "How are child scopes derived?", "options": ["Union with parent", "Intersection of parent and requested scopes", "From the model name", "From the receiving agent"], "answer": 1},
+  {"question": "Why preserve the origin user?", "options": ["To keep formatting", "To apply the original authorization and tenant boundary downstream", "To increase speed", "To avoid logs"], "answer": 1},
+  {"question": "Can the receiving agent use delegation for another agent?", "options": ["Yes if it knows the target", "No; target binding must fail", "Only after retry", "Only with a larger prompt"], "answer": 1},
+  {"question": "What stops an infinite delegation chain?", "options": ["A hop budget", "A longer context window", "An HTTP retry", "A system prompt"], "answer": 0},
+  {"question": "Delegation may grant a scope absent from the parent.", "options": ["True", "False"], "answer": 1},
+  {"question": "Where must resource authorization be rechecked?", "options": ["Only at the first agent", "At the final tool boundary", "Nowhere if signed", "Inside the model"], "answer": 1}
+]

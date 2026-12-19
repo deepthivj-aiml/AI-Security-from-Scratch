@@ -1,83 +1,104 @@
 # AI Security from Scratch
 
-Attack AI systems, then build the defenses yourself. Test them, measure what slips through, and keep the code.
+[![CI](https://github.com/kababstorylko/AI-security-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/kababstorylko/AI-security-from-scratch/actions/workflows/ci.yml)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
+![No API keys](https://img.shields.io/badge/API%20keys-none-brightgreen)
+![36 complete lessons](https://img.shields.io/badge/lessons-36%20complete-2848ce)
 
-Free, open source, MIT. Every lab runs locally with **Python 3.10+ and the standard library only**. No API keys, no GPUs, no cloud accounts.
+**Build the AI. Attack the boundaries. Prove the defenses.**
 
-> 14 phases. 11 lessons implemented so far, with more listed in the [roadmap](ROADMAP.md).
+A free, hands-on AI security curriculum: threat-model AI systems, build
+foundations and defenses in Python, test attack paths, and understand what
+still fails. Labs are deterministic, run locally with the Python standard
+library, and need no API keys, cloud accounts, or GPU.
 
-## Why build it from scratch
+![Five-second demo: a simulated prompt-injection proposal is blocked while a safe read is allowed](assets/quick-demo.gif)
 
-A security product call hides the part that fails. When an agent leaks data through a tool or a filter misses a paraphrased injection, the person who wrote the small version knows where to look. Each lesson has you build that small version, attack it, and measure it. Then it shows where production tools do the same work and what they still miss.
+> **Try it in 30 seconds**
+>
+> ```bash
+> python3 scripts/quick_demo.py
+> ```
+>
+> The demo shows a toy agent proposing a delete after a malicious ticket, the
+> tool firewall blocking it, and an authorized read still succeeding. All
+> effects are simulated; no file, model, network, or external tool is touched.
 
-### One lesson, four steps
+## Learn online or locally
 
-1. **The problem**: a concrete failure, such as an agent issuing a refund because a support ticket told it to.
-2. **Build it**: the attack *and* the defense in stdlib Python.
-3. **Prove it**: tests that check both blocked and allowed behavior.
-4. **Ship it**: an `outputs/skill-*.md` file you can drop into your coding agent or security review.
+- **[Open the interactive course](https://kababstorylko.github.io/AI-security-from-scratch/)** after the Pages workflow's first deployment — lessons, quizzes, search, progress, and fixed-scenario playgrounds.
+- **[Browse the 20-phase roadmap](assets/roadmap.svg)** — completed lesson counts and planned topics.
+- **Run locally:** clone the repo and follow [Local setup](docs/local-development.md).
 
-## Lesson layout
+## Curriculum
 
-```
-phases/NN-phase/NN-lesson/
-├── docs/en.md            # the lesson
-├── code/main.py          # attack + defense, stdlib only
-├── code/tests/test_main.py
-├── outputs/skill-*.md    # reusable artifact
-└── quiz.json             # self-check questions
-```
+There are **36 complete lessons** across a 20-phase roadmap, including a
+dedicated AI Engineering Foundations phase: tokenizers, embeddings, a neural
+network, attention, RAG, and an agent loop. Security topics span prompt
+injection, authorization, MCP and tool boundaries, RAG, poisoning, adversarial
+ML, privacy, supply chain, red teaming, and detection. Planned lessons are
+clearly marked in the [roadmap](ROADMAP.md).
 
-## Contents
+![Visual roadmap showing lesson implementation status](assets/roadmap.svg)
 
-| # | Phase | Implemented lessons |
-|---|-------|---------------------|
-| 00 | Setup & Threat Modeling | [01 Threat model an AI app](phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app/docs/en.md) |
-| 01 | Security Foundations for AI | [01 Integrity with hashes and HMAC](phases/01-security-foundations/01-integrity-hashes-and-hmac/docs/en.md) |
-| 02 | Prompt Injection | [01 Anatomy of prompt injection](phases/02-prompt-injection/01-anatomy-of-prompt-injection/docs/en.md) · [02 Detectors and their limits](phases/02-prompt-injection/02-injection-detectors-and-their-limits/docs/en.md) |
-| 03 | Jailbreaks & Output Safety | planned |
-| 04 | RAG Security | [01 Permission-aware retrieval](phases/04-rag-security/01-permission-aware-retrieval/docs/en.md) |
-| 05 | Agents, Tools & MCP | [01 Tool call firewall](phases/05-agents-tools-and-mcp/01-tool-call-firewall/docs/en.md) |
-| 06 | Data Poisoning & Backdoors | [01 Label-flip poisoning](phases/06-data-poisoning-and-backdoors/01-label-flip-poisoning/docs/en.md) |
-| 07 | Adversarial ML | [01 FGSM from scratch](phases/07-adversarial-ml/01-fgsm-from-scratch/docs/en.md) |
-| 08 | Privacy & Data Leakage | [01 PII redaction](phases/08-privacy-and-data-leakage/01-pii-redaction/docs/en.md) |
-| 09 | Model Supply Chain | [01 Safe model loading](phases/09-model-supply-chain/01-safe-model-loading/docs/en.md) |
-| 10 | Red Teaming & Evals | [01 Attack success rate harness](phases/10-red-teaming-and-evals/01-attack-success-rate-harness/docs/en.md) |
-| 11 | Guardrails & Monitoring | planned |
-| 12 | Governance & Compliance | planned |
-| 13 | Capstone Projects | planned |
+Each lesson provides:
 
-The full lesson list is in [ROADMAP.md](ROADMAP.md).
+1. A concrete failure mode and architecture context.
+2. A runnable lab that builds the attack and the defense.
+3. Tests proving blocked **and** allowed behavior.
+4. A six-question quiz and a reusable security checklist.
 
-## Local setup
+## Standards crosswalk
 
-```bash
-git clone https://github.com/<you>/AI-security-from-scratch
-cd AI-security-from-scratch
-python3 scripts/run_tests.py          # run every lesson's tests
-python3 scripts/check_structure.py    # verify lesson layout
-python3 phases/05-agents-tools-and-mcp/01-tool-call-firewall/code/main.py   # run one demo
-```
+This curated mapping is a learning aid, not a claim of exhaustive compliance.
+The [Phase 00 crosswalk lesson](phases/00-setup-and-threat-modeling/03-map-risks-to-owasp-nist-atlas/docs/en.md)
+records the versions and the selected identifiers in
+[frameworks.json](phases/00-setup-and-threat-modeling/03-map-risks-to-owasp-nist-atlas/code/frameworks.json).
+Verify identifiers against the upstream frameworks before using them in
+assurance or compliance work.
 
-## Learning paths
+| Risk area | OWASP LLM Top 10 (2025) | MITRE ATLAS technique |
+|---|---|---|
+| Direct prompt injection | LLM01 | AML.T0051.000 |
+| Indirect prompt injection | LLM01 | AML.T0051.001 |
+| Jailbreak | LLM01 | AML.T0054 |
+| System-prompt extraction | LLM07 | AML.T0056 |
+| Sensitive data leakage | LLM02 | AML.T0057 |
+| AI supply-chain compromise | LLM03 | AML.T0010 |
+| Training-data poisoning | LLM04 | AML.T0020 |
+| RAG poisoning | LLM04, LLM08 | AML.T0070 |
+| Excessive agency / tool misuse | LLM06 | AML.T0053 |
+| Unbounded consumption / cost abuse | LLM10 | AML.T0034, AML.T0029 |
+| Unsafe output handling | LLM05 | See crosswalk; no technique asserted here |
+| Vector and embedding weaknesses | LLM08 | AML.T0057 |
 
-| Route | Start with |
-|---|---|
-| App security for LLM builders | 00 → 02 → 04 → 05 → 11 |
-| ML security / adversarial ML | 00 → 01 → 06 → 07 → 08 |
-| Red teaming | 00 → 02 → 03 → 10 |
+## Projects and learning paths
 
-## Ethics
+Four staged projects include a tool-call firewall, MCP policy gateway, secure
+RAG gateway, and secure agent capstone. Their graders support disposable learner
+workspaces; optional container grading disables networking and limits access.
 
-The attacks here run only against toy systems in this repo. Use them only against systems you own or are explicitly authorized to test.
+Suggested starts:
+
+- **New to AI engineering:** Phase 00 → 01.
+- **LLM application security:** Phase 00 → 01 → 02 → 03 → 05 → 06.
+- **ML security:** Phase 00 → 01 → 02 → 07 → 08 → 09.
+- **Red teaming:** Phase 00 → 03 → 04 → 11.
+
+See [Projects](projects/) and [course tutor skills](skills/).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Pick an unchecked lesson from the [roadmap](ROADMAP.md).
+Run `python3 scripts/verify.py` before opening a PR (see the
+[local setup](docs/local-development.md) for site-test dependencies). Lessons
+use synthetic targets only; follow the [contribution guide](CONTRIBUTING.md) and
+[Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately as
+described in [SECURITY.md](SECURITY.md).
 
-## Credits
-
-Format inspired by [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) (MIT). All lesson content here is original.
+Inspired by the structure of
+[AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch).
+All lesson content here is original.
 
 ## License
 

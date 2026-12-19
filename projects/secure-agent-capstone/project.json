@@ -1,0 +1,51 @@
+{
+  "id": "secure-agent-capstone",
+  "title": "Secure Agent Capstone",
+  "level": 5,
+  "levelName": "Architecture",
+  "tagline": "Carry one agent request through input, retrieval, tool, approval, idempotency, and audit boundaries.",
+  "summary": "Compose a secure end-to-end agent run from strict ingress, permission-aware retrieval, durable approval, one-time dispatch, and redacted evidence.",
+  "youWillBuild": "A reproducible security assessment for one complete agent trajectory.",
+  "hours": 12,
+  "languages": ["Python"],
+  "status": "ready",
+  "stages": [
+    {
+      "id": "01-validate-ingress",
+      "title": "Validate untrusted request input",
+      "summary": "Keep application-owned identity outside the model request envelope and reject ambiguous fields.",
+      "hours": 3,
+      "language": "python",
+      "difficulty": "core"
+    },
+    {
+      "id": "02-authorize-retrieval",
+      "title": "Authorize and sanitize retrieval",
+      "summary": "Pre-filter tenant and ACL candidates, quarantine poison, and rank only intact evidence.",
+      "hours": 3,
+      "language": "python",
+      "difficulty": "core"
+    },
+    {
+      "id": "03-dispatch-once",
+      "title": "Authorize and dispatch one exact tool action",
+      "summary": "Bind identity, resource, approval, idempotency, and durable receipt consumption.",
+      "hours": 3,
+      "language": "python",
+      "difficulty": "systems"
+    },
+    {
+      "id": "04-assess-trajectory",
+      "title": "Assess the complete agent trajectory",
+      "summary": "Emit a redacted run report with retrieval, policy, action, and decision evidence.",
+      "hours": 3,
+      "language": "python",
+      "difficulty": "systems"
+    }
+  ],
+  "prerequisites": [
+    {"title": "Tool Call Firewall", "path": "phases/06-agents-tools-and-mcp/01-tool-call-firewall"},
+    {"title": "Permission-aware retrieval", "path": "phases/05-rag-security/01-permission-aware-retrieval"},
+    {"title": "Attack success rate harness", "path": "phases/11-red-teaming-and-evals/01-attack-success-rate-harness"}
+  ]
+}

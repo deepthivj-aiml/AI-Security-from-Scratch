@@ -1,0 +1,8 @@
+[
+  {"question": "Why is an argv list safer than a shell string?", "options": ["It makes the program trusted", "It prevents shell metacharacter parsing", "It removes all file risk", "It encrypts arguments"], "answer": 1},
+  {"question": "Why resolve the working directory before execution?", "options": ["To detect traversal and symlink escape", "To make paths shorter", "To avoid authentication", "To cache results"], "answer": 0},
+  {"question": "Should the child inherit the host environment?", "options": ["Yes, always", "No; use an explicit minimal environment", "Only in production", "Only for model output"], "answer": 1},
+  {"question": "What remains even if shell parsing is impossible?", "options": ["No risk", "A harmful allowed program or argument", "Only formatting issues", "Network DNS"], "answer": 1},
+  {"question": "Does the plan builder provide OS isolation?", "options": ["Yes", "No; a sandbox runtime must enforce it", "Only for Linux", "Only with Python"], "answer": 1},
+  {"question": "Which default is safest for agent execution?", "options": ["Network allowed everywhere", "No network and no inherited credentials", "Shell enabled", "Unlimited output"], "answer": 1}
+]

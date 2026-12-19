@@ -1,0 +1,56 @@
+{
+  "id": "tool-call-firewall",
+  "title": "Tool Call Firewall",
+  "level": 4,
+  "levelName": "Systems",
+  "tagline": "Authorize exact AI tool operations before they cross a side-effect boundary.",
+  "summary": "Build a deny-by-default call parser, policy evaluator, request-bound approval check, and privacy-aware audit record.",
+  "youWillBuild": "A single-use approval receipt and a testable tool authorization gate.",
+  "hours": 8,
+  "languages": ["Python"],
+  "status": "ready",
+  "stages": [
+    {
+      "id": "01-validate-call",
+      "title": "Validate an unambiguous call envelope",
+      "summary": "Parse exact JSON fields, bounded strings, and known value types.",
+      "hours": 2,
+      "language": "python",
+      "difficulty": "starter"
+    },
+    {
+      "id": "02-authorize-policy",
+      "title": "Evaluate a deny-by-default policy",
+      "summary": "Use trusted user permissions and never a model-provided approval field.",
+      "hours": 2,
+      "language": "python",
+      "difficulty": "core"
+    },
+    {
+      "id": "03-bind-approval",
+      "title": "Bind and consume an approval",
+      "summary": "Authorize one exact call hash, expire it, and prevent replay.",
+      "hours": 2,
+      "language": "python",
+      "difficulty": "core"
+    },
+    {
+      "id": "04-record-evidence",
+      "title": "Record bounded audit evidence",
+      "summary": "Keep the identity, decision, and call hash without logging raw sensitive bodies.",
+      "hours": 2,
+      "language": "python",
+      "difficulty": "core"
+    }
+  ],
+  "prerequisites": [
+    {
+      "title": "Tool Call Firewall lesson",
+      "path": "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+    },
+    {
+      "title": "Request-bound approvals",
+      "path": "phases/06-agents-tools-and-mcp/02-request-bound-approvals"
+    }
+  ]
+}

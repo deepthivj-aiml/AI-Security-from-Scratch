@@ -1,0 +1,8 @@
+[
+  {"question": "Why are accepted ADRs superseded rather than edited?", "options": ["Editing is slow", "So the reasoning behind past decisions survives and the change is traceable", "Markdown cannot be edited", "Auditors forbid new files"], "answer": 1},
+  {"question": "ADR-0002's verification test is renamed in a refactor. What should happen?", "options": ["Nothing", "The ADR linter fails because the cited test no longer exists", "The ADR is deleted", "The control is disabled"], "answer": 1},
+  {"question": "What must a risk-acceptance ADR include?", "options": ["Only a title", "A risk owner and an expiry date", "A CVSS score", "Executive signature only"], "answer": 1},
+  {"question": "What happens after a risk acceptance expires?", "options": ["It renews automatically", "The lint fails until the risk is re-accepted or fixed", "It becomes a warning forever", "It is ignored"], "answer": 1},
+  {"question": "ADR-0003 says 'Supersedes: ADR-0001' but ADR-0001 is still 'Accepted'. Why is this an error?", "options": ["Status must be lowercase", "Two contradictory decisions both appear current", "ADRs cannot reference each other", "IDs must be sequential"], "answer": 1},
+  {"question": "The linter reports 'Threats with no accepted decision'. What are those?", "options": ["False positives", "Known risks nobody has made and recorded a decision about", "Fixed bugs", "Deprecated ADRs"], "answer": 1}
+]

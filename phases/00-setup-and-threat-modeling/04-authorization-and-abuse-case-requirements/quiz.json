@@ -1,0 +1,8 @@
+[
+  {"question": "Why did the buggy policy pass every allow requirement?", "options": ["It was correct", "Allow cases only test that access works, not that unauthorized access is denied", "The tests were skipped", "Allow cases are optional"], "answer": 1},
+  {"question": "What is the AI agent's effective permission in this lesson?", "options": ["Its own service permissions", "The delegating user's permissions only", "The intersection of the agent's and the delegating user's permissions", "Whatever the model decides"], "answer": 2},
+  {"question": "A customer changes /orders/1001 to /orders/1002 and sees Bob's order. This is:", "options": ["Cross-site scripting", "Broken object-level authorization (BOLA/IDOR)", "Denial of service", "Supply chain"], "answer": 1},
+  {"question": "Why does the approval digest include the amount and resource ID?", "options": ["To make it longer", "So an approval for one request cannot be reused for a different or larger one", "For logging only", "The model requires it"], "answer": 1},
+  {"question": "What does the coverage check require for every permitted (role, action)?", "options": ["One allow case", "At least one allowed and one denied case", "Ten cases", "A screenshot"], "answer": 1},
+  {"question": "Where should these authorization checks be enforced?", "options": ["In the system prompt", "In the service that owns the data, outside the model", "In the UI only", "In the vector database prompt"], "answer": 1}
+]

@@ -1,4 +1,0 @@
-[
-  {"question": "Why validate card matches with Luhn?", "options": ["To charge the card", "To avoid redacting order numbers and other digit strings", "Luhn encrypts the card", "It is required by HTTP"], "answer": 1},
-  {"question": "Why must the placeholder vault be per conversation?", "options": ["Speed", "A shared vault lets one user restore another user's PII", "Placeholders expire", "The LLM needs it"], "answer": 1}
-]

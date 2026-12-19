@@ -1,0 +1,26 @@
+name: Lab or test failure
+description: Report a runnable lab, test, or grader that fails unexpectedly.
+title: "Lab: "
+labels: ["bug"]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson or project stage
+      placeholder: Phase 03, Lesson 03
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command and output
+      description: Include synthetic inputs only; redact local usernames and paths.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Python version and operating system
+    validations:
+      required: true

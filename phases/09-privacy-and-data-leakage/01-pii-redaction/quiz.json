@@ -1,0 +1,8 @@
+[
+  {"question": "Why validate card matches with Luhn?", "options": ["To charge the card", "To avoid redacting order numbers and other digit strings", "Luhn encrypts the card", "It is required by HTTP"], "answer": 1},
+  {"question": "Why must the placeholder vault be per conversation?", "options": ["Speed", "A shared vault lets one user restore another user's PII", "Placeholders expire", "The LLM needs it"], "answer": 1},
+  {"question": "Redact the same PII before:", "options": ["Model calls, logs, and traces", "Only the final answer", "Only the database", "Only test data"], "answer": 0},
+  {"question": "Regex-only redaction can miss:", "options": ["Names, addresses, locales, and contextual health data", "Digits only", "Every email", "All valid cards"], "answer": 0},
+  {"question": "Why use stable placeholders?", "options": ["The model can refer to an entity without seeing the original value", "They decrypt PII", "They authorize data access", "They replace retention policy"], "answer": 0},
+  {"question": "Redaction of direct identifiers fully prevents re-identification.", "options": ["True", "False"], "answer": 1}
+]

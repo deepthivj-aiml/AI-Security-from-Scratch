@@ -1,0 +1,52 @@
+{
+  "id": "secure-rag-gateway",
+  "title": "Secure RAG Gateway",
+  "level": 4,
+  "levelName": "Systems",
+  "tagline": "Keep tenant authorization, trusted retrieval content, and citations inside one security boundary.",
+  "summary": "Build a pre-filtered retriever, poison and canary quarantine, and source-bound citations for a RAG application.",
+  "youWillBuild": "A testable retrieval gateway that fails closed before chunks reach ranking or an answer.",
+  "hours": 8,
+  "languages": ["Python"],
+  "status": "ready",
+  "stages": [
+    {
+      "id": "01-pre-filter-retrieval",
+      "title": "Pre-filter tenant and ACL candidates",
+      "summary": "Enforce tenant isolation and explicit principal ACLs before ranking or limiting results.",
+      "hours": 2,
+      "language": "python",
+      "difficulty": "starter"
+    },
+    {
+      "id": "02-quarantine-poisoned-chunks",
+      "title": "Quarantine poisoned chunks",
+      "summary": "Apply instruction-poison rules and leakage canaries before untrusted content is retrieved.",
+      "hours": 2,
+      "language": "python",
+      "difficulty": "core"
+    },
+    {
+      "id": "03-bind-citations-to-sources",
+      "title": "Bind citations to intact sources",
+      "summary": "Hash retrieved text and reject citations whose chunk or source identity does not match.",
+      "hours": 2,
+      "language": "python",
+      "difficulty": "core"
+    },
+    {
+      "id": "04-compose-secure-gateway",
+      "title": "Compose the secure retrieval gateway",
+      "summary": "Return ranked chunks with citations only after every retrieval trust boundary passes.",
+      "hours": 2,
+      "language": "python",
+      "difficulty": "core"
+    }
+  ],
+  "prerequisites": [
+    {
+      "title": "Permission-aware retrieval",
+      "path": "phases/05-rag-security/01-permission-aware-retrieval"
+    }
+  ]
+}

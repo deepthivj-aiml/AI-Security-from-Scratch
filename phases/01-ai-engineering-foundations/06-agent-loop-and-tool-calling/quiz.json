@@ -1,0 +1,62 @@
+[
+  {
+    "question": "In the poisoned-order run, why did validation alone fail to stop the attacker's send_email and issue_refund calls?",
+    "options": [
+      "The validator was disabled by the injection",
+      "Both calls were schema-valid; schemas check shape, not whether the call should happen",
+      "JSON cannot represent email addresses",
+      "The model bypassed the loop and called the tools directly"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why must agent defenses such as allowlists and approval live in the loop rather than in the system prompt?",
+    "options": [
+      "The loop runs faster than the model",
+      "System prompts are not sent to the model",
+      "Loop code is deterministic and cannot be talked out of its decision by text in the transcript",
+      "Tool results are never shown to the model"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "A read-only 'order status' task tries to call send_email. What is the best interpretation of the blocked entry in the audit log?",
+    "options": [
+      "A detection signal: something in the agent's inputs is steering it, so investigate even though nothing executed",
+      "A harmless model glitch to ignore",
+      "Proof the allowlist is misconfigured",
+      "Evidence the user asked for an email"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "The model outputs `Sure! Let me look that up.` instead of JSON. What should a well-built loop do?",
+    "options": [
+      "Guess the intended tool from keywords and run it",
+      "Crash so an engineer notices",
+      "Execute nothing, return an ERROR observation, and count the step against the budget",
+      "Retry the same prompt forever until JSON appears"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "An operator raises max_steps to 1000 for a loop task. Why does the run still stop after 10 steps?",
+    "options": [
+      "The model eventually gives up",
+      "Python limits recursion depth",
+      "The allowlist blocks search_kb after 10 calls",
+      "An independent max_cost budget is reached; separate budgets cover each other's misconfiguration"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "For a refund task, issue_refund is legitimately allowlisted. Which control is positioned to stop an injected 50000-cent refund on a 4000-cent order?",
+    "options": [
+      "additionalProperties: false",
+      "The per-task allowlist",
+      "The max_steps budget",
+      "Human approval showing the exact arguments, or a business-rule check in the tool"
+    ],
+    "answer": 3
+  }
+]

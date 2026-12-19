@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What property does a token bucket provide when it has capacity B and refill rate r?",
+    "options": [
+      "It admits an initial burst up to B and limits sustained use through refill r",
+      "It guarantees every request receives equal provider latency",
+      "It limits cumulative monthly spend without a usage ledger",
+      "It prevents retries from repeating side effects"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Why reserve estimated usage before calling the provider?",
+    "options": [
+      "To charge the estimate even when no work occurs",
+      "To ensure concurrent requests cannot all spend the same remaining budget",
+      "To replace authorization checks",
+      "To avoid measuring actual usage"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Actual provider usage exceeds the reservation. What should the ledger do?",
+    "options": [
+      "Clamp the charge to the estimate",
+      "Discard the event because the estimate was valid at admission",
+      "Record actual usage, flag the overrun, and constrain later admission",
+      "Return the reserved units and charge zero"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Why is a process-local quota counter unsafe across multiple replicas?",
+    "options": [
+      "It cannot count integers",
+      "Each replica can independently admit against the full budget, multiplying the effective limit",
+      "It blocks all requests after the first restart",
+      "It prevents per-user accounting"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "A request is denied because its rate bucket is empty. Which action is correct?",
+    "options": [
+      "Call the provider, then settle zero",
+      "Skip budget reservation and provider work, then return a bounded retry response if appropriate",
+      "Increase the bucket capacity for this caller automatically",
+      "Retry immediately in a tight loop"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which design best limits an agent that can fan out into child agents?",
+    "options": [
+      "A per-user HTTP request limit only",
+      "A parent run budget shared across turns, tool calls, and child work, plus tenant/provider limits",
+      "A monthly quota that is checked only after the run",
+      "A token bucket that counts each parent request as one unit"
+    ],
+    "answer": 1
+  }
+]

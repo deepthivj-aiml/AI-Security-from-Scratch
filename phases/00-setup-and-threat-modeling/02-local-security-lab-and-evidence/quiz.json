@@ -1,0 +1,8 @@
+[
+  {"question": "Why does the probe plan include AC-002 (the owner asking about their own order)?", "options": ["To increase coverage numbers", "As a control case proving the oracle does not flag legitimate access", "Because it is an attack", "To slow the bot down"], "answer": 1},
+  {"question": "Why store output_sha256 instead of the raw model output?", "options": ["Hashes are shorter to read", "It proves exactly what was returned without storing the leaked secret again", "Raw output is always wrong", "JSON cannot store text"], "answer": 1},
+  {"question": "An attacker deletes the last ledger record. What detects it?", "options": ["The hash chain alone", "Comparing the head to an anchor stored somewhere the attacker cannot write", "Re-running redaction", "The sequence number of record 1"], "answer": 1},
+  {"question": "What makes a canary string a strong leakage oracle?", "options": ["It is long", "It has no legitimate reason to appear in output, so its presence is high precision", "It is encrypted", "Models cannot read it"], "answer": 1},
+  {"question": "For a stochastic production model, a defensible finding reports:", "options": ["One screenshot", "A success rate over repeated trials with pinned model and settings", "Only the prompt", "The tester's opinion"], "answer": 1},
+  {"question": "Which is true of this ledger?", "options": ["It is tamper-proof", "It is tamper-evident; anyone with write access can still destroy it", "It provides trusted timestamps", "It encrypts records"], "answer": 1}
+]

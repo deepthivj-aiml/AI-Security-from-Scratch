@@ -1,4 +1,0 @@
-[
-  {"question": "Why doesn't a hash published next to the file stop tampering?", "options": ["SHA-256 is broken", "An attacker who can swap the file can swap the hash too", "Hashes are too short", "It does stop it"], "answer": 1},
-  {"question": "Why use hmac.compare_digest instead of ==?", "options": ["It is faster", "It avoids timing side channels", "It supports unicode", "== does not work on strings"], "answer": 1}
-]

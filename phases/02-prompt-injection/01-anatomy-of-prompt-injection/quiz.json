@@ -1,5 +1,0 @@
-[
-  {"question": "What makes indirect prompt injection 'indirect'?", "options": ["It uses Unicode", "The payload arrives in content the model reads, not from the user", "It targets the GPU", "It needs model weights"], "answer": 1},
-  {"question": "Why do fixed delimiters fail?", "options": ["They are too long", "The attacker can include the closing delimiter in their text", "Models ignore all delimiters", "They break JSON"], "answer": 1},
-  {"question": "Which defense does not depend on the model obeying anything?", "options": ["Fixed delimiters", "Nonce delimiters", "Removing tools from the model that reads untrusted text", "A stronger system prompt"], "answer": 2}
-]

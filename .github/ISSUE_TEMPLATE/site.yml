@@ -1,0 +1,23 @@
+name: Website or accessibility issue
+description: Report a course website, navigation, or accessibility problem.
+title: "Site: "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or route
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: assistive-tech
+    attributes:
+      label: Browser, device, or assistive technology (if relevant)
+    validations:
+      required: false

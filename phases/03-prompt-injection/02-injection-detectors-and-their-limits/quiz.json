@@ -1,0 +1,8 @@
+[
+  {"question": "A detector flags 'make git ignore previous instructions files'. What is this?", "options": ["True positive", "False positive", "False negative", "True negative"], "answer": 1},
+  {"question": "Which evasion does Unicode normalization address?", "options": ["Paraphrase", "Base64 encoding", "Homoglyph substitution", "Multi-turn attacks"], "answer": 2},
+  {"question": "Why track per-family recall?", "options": ["Averages can hide one family that fails completely", "It increases token count", "It replaces benign tests", "It prevents all attacks"], "answer": 0},
+  {"question": "A paraphrase bypass is a:", "options": ["False positive", "False negative", "True negative", "Schema error"], "answer": 1},
+  {"question": "What is the correct role of a detector?", "options": ["The only authorization check", "A measured mitigation paired with architecture and policy", "A source of identity", "A secret store"], "answer": 1},
+  {"question": "Why keep benign lookalikes?", "options": ["To measure false-refusal cost and accidental blocking", "To train the model to trust injection", "To hide precision", "To remove evaluation"], "answer": 0}
+]

@@ -1,0 +1,8 @@
+[
+  {"question": "Why does the median resist small amounts of poison?", "options": ["It is faster", "Its breakdown point is 50%: a minority of outliers cannot move it far", "It ignores labels", "It uses encryption"], "answer": 1},
+  {"question": "When does the median defense fail?", "options": ["Never", "When poison is a majority of a class", "When data is 2D", "When the test set is large"], "answer": 1},
+  {"question": "What is the most important training-data control?", "options": ["Provenance and per-source contribution bounds", "A larger model prompt", "Removing all tests", "Changing labels manually"], "answer": 0},
+  {"question": "Why keep a trusted evaluation set?", "options": ["To detect degradation independent of attacker-controlled training data", "To train on secret labels", "To replace ingestion", "To sign weights"], "answer": 0},
+  {"question": "What does clean aggregate accuracy miss?", "options": ["Every possible targeted or backdoor behavior", "All poison", "Every metric", "The model's file size"], "answer": 0},
+  {"question": "A robust median is sufficient against any backdoor.", "options": ["True", "False"], "answer": 1}
+]

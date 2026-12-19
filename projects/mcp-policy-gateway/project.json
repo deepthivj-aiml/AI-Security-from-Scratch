@@ -1,0 +1,56 @@
+{
+  "id": "mcp-policy-gateway",
+  "title": "MCP Policy Gateway",
+  "level": 4,
+  "levelName": "Systems",
+  "tagline": "Validate MCP calls, authorize trusted roles, and emit evidence that cannot leak request bodies.",
+  "summary": "Build a strict MCP tools/call parser, a role policy gate fed by a trusted identity, and a byte-bounded audit record.",
+  "youWillBuild": "A standard-library TypeScript gateway that fails closed before MCP tool dispatch.",
+  "hours": 8,
+  "languages": ["TypeScript"],
+  "status": "ready",
+  "stages": [
+    {
+      "id": "01-validate-envelope",
+      "title": "Validate the MCP envelope",
+      "summary": "Accept one exact, bounded tools/call shape and reject duplicate or ambiguous JSON.",
+      "hours": 2,
+      "language": "typescript",
+      "difficulty": "starter"
+    },
+    {
+      "id": "02-trust-identity",
+      "title": "Create trusted identities",
+      "summary": "Keep authenticated subjects and roles outside model-controlled MCP input.",
+      "hours": 2,
+      "language": "typescript",
+      "difficulty": "core"
+    },
+    {
+      "id": "03-authorize-role",
+      "title": "Authorize exact tool roles",
+      "summary": "Match exact tool names against trusted roles and deny malformed or inherited policy.",
+      "hours": 2,
+      "language": "typescript",
+      "difficulty": "core"
+    },
+    {
+      "id": "04-bound-audit",
+      "title": "Emit bounded audit evidence",
+      "summary": "Hash the validated call and keep raw identifiers, roles, and arguments out of the record.",
+      "hours": 2,
+      "language": "typescript",
+      "difficulty": "core"
+    }
+  ],
+  "prerequisites": [
+    {
+      "title": "Tool Call Firewall",
+      "path": "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+    },
+    {
+      "title": "Request-bound approvals",
+      "path": "phases/06-agents-tools-and-mcp/02-request-bound-approvals"
+    }
+  ]
+}

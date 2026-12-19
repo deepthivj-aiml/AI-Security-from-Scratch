@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Why should a model provider key not be placed in the model prompt?",
+    "options": [
+      "Prompts cannot contain strings",
+      "Model context and its traces may expose the key, and the model does not need the credential",
+      "The key will expire immediately",
+      "The prompt automatically encrypts the key"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "The ticketing tool needs its own API credential. Which design is safest?",
+    "options": [
+      "Give it the model gateway's provider key",
+      "Share one admin key among all agent components",
+      "Give its trusted workload identity a separate, narrowly scoped credential",
+      "Ask the model which credential to use"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What should happen when a required credential is missing?",
+    "options": [
+      "Use a hard-coded development credential",
+      "Continue without authentication",
+      "Fail closed with a safe error that does not contain a credential",
+      "Print all configured variables for debugging"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What is appropriate to record in an access audit event?",
+    "options": [
+      "The full bearer token",
+      "The raw Authorization header",
+      "The workload, credential identifier, and access outcome",
+      "The whole process environment"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Why are environment variables not a secret vault?",
+    "options": [
+      "They are always sent to the model",
+      "They may be inherited by child processes or exposed through diagnostics",
+      "They cannot be read by a program",
+      "They expire before the process starts"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is the best response to a suspected credential leak?",
+    "options": [
+      "Only delete the log entry",
+      "Rotate or revoke the exposed credential, investigate access, and fix the leak path",
+      "Change the variable name",
+      "Keep the key and add a comment"
+    ],
+    "answer": 1
+  }
+]

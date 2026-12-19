@@ -1,0 +1,8 @@
+[
+  {"question": "Which event should the security log record?", "options": ["Only the model's proposed tool call", "The trusted policy decision and relevant outcome", "Only model text", "Raw secrets"], "answer": 1},
+  {"question": "Why validate the audit schema strictly?", "options": ["To generate more fields", "To prevent ambiguous or malformed events from poisoning detection", "To speed up model inference", "To bypass retention"], "answer": 1},
+  {"question": "A low detection score proves the agent is safe.", "options": ["True", "False"], "answer": 1},
+  {"question": "Why use a bounded time window?", "options": ["To distinguish a burst from unrelated historical events", "To remove timestamps", "To authorize tools", "To increase raw log retention"], "answer": 0},
+  {"question": "Why preserve stable event hashes?", "options": ["To correlate redacted evidence without logging raw sensitive content", "To decrypt prompts", "To sign a tool request", "To replace identity"], "answer": 0},
+  {"question": "What should pair with a detection rule?", "options": ["A response owner and tested fixture", "Only a dashboard", "A stronger system prompt", "A hidden threshold"], "answer": 0}
+]

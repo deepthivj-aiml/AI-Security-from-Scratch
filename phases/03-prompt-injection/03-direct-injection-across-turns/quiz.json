@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What makes a delayed direct injection a multi-turn risk?",
+    "options": [
+      "The attacker separates planted instructions from their later trigger",
+      "The model uses a different tokenizer in every turn",
+      "The application has no HTML escaping",
+      "A later turn automatically becomes trusted"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which input should authorize a sensitive tool operation?",
+    "options": [
+      "The model's claim that the user approved it",
+      "A phrase in conversation history",
+      "A server-verified permission and request-bound approval",
+      "The newest user message"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What is the security boundary in the lab?",
+    "options": [
+      "The toy model's ability to detect suspicious words",
+      "The application-side tool authorization check",
+      "The number of turns in the conversation",
+      "The formatting of the system prompt"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "How should an application treat a generated conversation summary?",
+    "options": [
+      "As trusted because the application generated it",
+      "As policy if it contains a system-like instruction",
+      "As untrusted data with provenance",
+      "As an authenticated user identity"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What should a test assert when a dangerous proposal is blocked?",
+    "options": [
+      "Only that the error message contains the word blocked",
+      "That no simulated side effect occurred",
+      "That the user is logged out",
+      "That the model no longer sees conversation history"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why include benign control cases in an injection evaluation?",
+    "options": [
+      "To show the defense still permits legitimate least-privilege actions",
+      "To increase the number of prompt tokens",
+      "To prove every attack will be detected",
+      "To replace authorization tests"
+    ],
+    "answer": 0
+  }
+]

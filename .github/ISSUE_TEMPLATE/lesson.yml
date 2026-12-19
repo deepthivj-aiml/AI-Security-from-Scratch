@@ -1,0 +1,31 @@
+name: Lesson proposal
+description: Suggest a focused topic or improvement for a hands-on lesson.
+title: "Lesson: "
+labels: ["enhancement", "good first issue"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic or roadmap item
+    validations:
+      required: true
+  - type: textarea
+    id: learning-goal
+    attributes:
+      label: What should learners be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: lab
+    attributes:
+      label: Proposed safe, offline lab
+      description: Use synthetic toy targets only; no real service or credential.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References and version context
+      description: Link primary sources and include the version/date where relevant.
+    validations:
+      required: false

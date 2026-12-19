@@ -1,0 +1,257 @@
+{
+  "count": 36,
+  "skills": [
+    {
+      "name": "skill-threat-model",
+      "title": "AI App Threat Model",
+      "phase": "00",
+      "lesson": "01-threat-model-an-ai-app",
+      "path": "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app/outputs/skill-threat-model.md"
+    },
+    {
+      "name": "skill-lab-evidence",
+      "title": "AI Security Lab Evidence",
+      "phase": "00",
+      "lesson": "02-local-security-lab-and-evidence",
+      "path": "phases/00-setup-and-threat-modeling/02-local-security-lab-and-evidence/outputs/skill-lab-evidence.md"
+    },
+    {
+      "name": "skill-framework-crosswalk",
+      "title": "Framework Coverage Crosswalk",
+      "phase": "00",
+      "lesson": "03-map-risks-to-owasp-nist-atlas",
+      "path": "phases/00-setup-and-threat-modeling/03-map-risks-to-owasp-nist-atlas/outputs/skill-framework-crosswalk.md"
+    },
+    {
+      "name": "skill-authz-requirements",
+      "title": "Authorization and Abuse-Case Requirements",
+      "phase": "00",
+      "lesson": "04-authorization-and-abuse-case-requirements",
+      "path": "phases/00-setup-and-threat-modeling/04-authorization-and-abuse-case-requirements/outputs/skill-authz-requirements.md"
+    },
+    {
+      "name": "skill-rules-of-engagement",
+      "title": "Rules of Engagement and Scope Enforcement",
+      "phase": "00",
+      "lesson": "05-ethical-testing-scope-and-roe",
+      "path": "phases/00-setup-and-threat-modeling/05-ethical-testing-scope-and-roe/outputs/skill-rules-of-engagement.md"
+    },
+    {
+      "name": "skill-security-adr",
+      "title": "Security ADR",
+      "phase": "00",
+      "lesson": "06-security-architecture-decision-records",
+      "path": "phases/00-setup-and-threat-modeling/06-security-architecture-decision-records/outputs/skill-security-adr.md"
+    },
+    {
+      "name": "skill-token-aware-input-handling",
+      "title": "Token-Aware Input Handling",
+      "phase": "01",
+      "lesson": "01-tokens-and-tokenizers",
+      "path": "phases/01-ai-engineering-foundations/01-tokens-and-tokenizers/outputs/skill-token-aware-input-handling.md"
+    },
+    {
+      "name": "skill-embeddings-and-vector-search",
+      "title": "Secure Vector Search",
+      "phase": "01",
+      "lesson": "02-embeddings-and-vector-search",
+      "path": "phases/01-ai-engineering-foundations/02-embeddings-and-vector-search/outputs/skill-embeddings-and-vector-search.md"
+    },
+    {
+      "name": "skill-neural-network-training-security",
+      "title": "Neural Network Training Security Checks",
+      "phase": "01",
+      "lesson": "03-neural-networks-and-gradient-descent",
+      "path": "phases/01-ai-engineering-foundations/03-neural-networks-and-gradient-descent/outputs/skill-neural-network-training-security.md"
+    },
+    {
+      "name": "skill-sampling-and-attention-security",
+      "title": "Sampling and Attention Security Checks",
+      "phase": "01",
+      "lesson": "04-attention-and-next-token-sampling",
+      "path": "phases/01-ai-engineering-foundations/04-attention-and-next-token-sampling/outputs/skill-sampling-and-attention-security.md"
+    },
+    {
+      "name": "skill-rag-pipeline-security",
+      "title": "RAG Pipeline Security Review",
+      "phase": "01",
+      "lesson": "05-rag-pipeline-from-scratch",
+      "path": "phases/01-ai-engineering-foundations/05-rag-pipeline-from-scratch/outputs/skill-rag-pipeline-security.md"
+    },
+    {
+      "name": "skill-agent-loop-tool-calling",
+      "title": "Secure Agent Loop and Tool Calling",
+      "phase": "01",
+      "lesson": "06-agent-loop-and-tool-calling",
+      "path": "phases/01-ai-engineering-foundations/06-agent-loop-and-tool-calling/outputs/skill-agent-loop-tool-calling.md"
+    },
+    {
+      "name": "skill-artifact-integrity",
+      "title": "Artifact Integrity Check",
+      "phase": "02",
+      "lesson": "01-integrity-hashes-and-hmac",
+      "path": "phases/02-security-foundations/01-integrity-hashes-and-hmac/outputs/skill-artifact-integrity.md"
+    },
+    {
+      "name": "skill-secrets-handling",
+      "title": "AI Credential Handling",
+      "phase": "02",
+      "lesson": "02-secrets-handling-for-model-and-tool-credentials",
+      "path": "phases/02-security-foundations/02-secrets-handling-for-model-and-tool-credentials/outputs/skill-secrets-handling.md"
+    },
+    {
+      "name": "skill-session-boundaries",
+      "title": "AI Identity and Session Boundaries",
+      "phase": "02",
+      "lesson": "03-identity-authentication-and-session-boundaries",
+      "path": "phases/02-security-foundations/03-identity-authentication-and-session-boundaries/outputs/skill-session-boundaries.md"
+    },
+    {
+      "name": "skill-ai-authorization",
+      "title": "AI Workflow Authorization",
+      "phase": "02",
+      "lesson": "04-authorization-models-for-ai-workflows",
+      "path": "phases/02-security-foundations/04-authorization-models-for-ai-workflows/outputs/skill-ai-authorization.md"
+    },
+    {
+      "name": "skill-ai-usage-budgets",
+      "title": "AI Usage Budgets and Abuse Controls",
+      "phase": "02",
+      "lesson": "05-rate-limits-quotas-and-cost-abuse-controls",
+      "path": "phases/02-security-foundations/05-rate-limits-quotas-and-cost-abuse-controls/outputs/skill-ai-usage-budgets.md"
+    },
+    {
+      "name": "skill-replay-and-idempotency",
+      "title": "Replay Protection and Idempotent Operations",
+      "phase": "02",
+      "lesson": "06-time-replay-ordering-and-idempotency",
+      "path": "phases/02-security-foundations/06-time-replay-ordering-and-idempotency/outputs/skill-replay-and-idempotency.md"
+    },
+    {
+      "name": "skill-prompt-injection-review",
+      "title": "Prompt Injection Review",
+      "phase": "03",
+      "lesson": "01-anatomy-of-prompt-injection",
+      "path": "phases/03-prompt-injection/01-anatomy-of-prompt-injection/outputs/skill-prompt-injection-review.md"
+    },
+    {
+      "name": "skill-detector-eval",
+      "title": "Evaluate a Security Filter",
+      "phase": "03",
+      "lesson": "02-injection-detectors-and-their-limits",
+      "path": "phases/03-prompt-injection/02-injection-detectors-and-their-limits/outputs/skill-detector-eval.md"
+    },
+    {
+      "name": "skill-direct-injection-review",
+      "title": "Review Direct Injection Across Turns",
+      "phase": "03",
+      "lesson": "03-direct-injection-across-turns",
+      "path": "phases/03-prompt-injection/03-direct-injection-across-turns/outputs/skill-direct-injection-review.md"
+    },
+    {
+      "name": "skill-output-sink-review",
+      "title": "Model Output Sink Review",
+      "phase": "04",
+      "lesson": "01-output-encoding-across-sinks",
+      "path": "phases/04-jailbreaks-and-output-safety/01-output-encoding-across-sinks/outputs/skill-output-sink-review.md"
+    },
+    {
+      "name": "skill-rag-access-control",
+      "title": "RAG Access Control Review",
+      "phase": "05",
+      "lesson": "01-permission-aware-retrieval",
+      "path": "phases/05-rag-security/01-permission-aware-retrieval/outputs/skill-rag-access-control.md"
+    },
+    {
+      "name": "skill-tool-call-firewall",
+      "title": "Agent Tool Authorization Review",
+      "phase": "06",
+      "lesson": "01-tool-call-firewall",
+      "path": "phases/06-agents-tools-and-mcp/01-tool-call-firewall/outputs/skill-tool-call-firewall.md"
+    },
+    {
+      "name": "skill-approval-review",
+      "title": "Request-Bound Approval Review",
+      "phase": "06",
+      "lesson": "02-request-bound-approvals",
+      "path": "phases/06-agents-tools-and-mcp/02-request-bound-approvals/outputs/skill-approval-review.md"
+    },
+    {
+      "name": "skill-mcp-capability-review",
+      "title": "MCP Capability Review",
+      "phase": "06",
+      "lesson": "03-mcp-capability-boundaries",
+      "path": "phases/06-agents-tools-and-mcp/03-mcp-capability-boundaries/outputs/skill-mcp-capability-review.md"
+    },
+    {
+      "name": "skill-sandbox-execution",
+      "title": "Agent Tool Execution Sandbox",
+      "phase": "06",
+      "lesson": "04-sandboxed-tool-execution",
+      "path": "phases/06-agents-tools-and-mcp/04-sandboxed-tool-execution/outputs/skill-sandbox-execution.md"
+    },
+    {
+      "name": "skill-agent-delegation",
+      "title": "Cross-Agent Delegation Review",
+      "phase": "06",
+      "lesson": "05-cross-agent-delegation",
+      "path": "phases/06-agents-tools-and-mcp/05-cross-agent-delegation/outputs/skill-agent-delegation.md"
+    },
+    {
+      "name": "skill-agent-loop-budgets",
+      "title": "Agent Loop and Idempotency Review",
+      "phase": "06",
+      "lesson": "06-bounded-loops-and-idempotency",
+      "path": "phases/06-agents-tools-and-mcp/06-bounded-loops-and-idempotency/outputs/skill-agent-loop-budgets.md"
+    },
+    {
+      "name": "skill-agent-memory-review",
+      "title": "Agent Memory Trust Review",
+      "phase": "06",
+      "lesson": "07-agent-memory-trust",
+      "path": "phases/06-agents-tools-and-mcp/07-agent-memory-trust/outputs/skill-agent-memory-review.md"
+    },
+    {
+      "name": "skill-training-data-poisoning",
+      "title": "Training Data Poisoning Review",
+      "phase": "07",
+      "lesson": "01-label-flip-poisoning",
+      "path": "phases/07-data-poisoning-and-backdoors/01-label-flip-poisoning/outputs/skill-training-data-poisoning.md"
+    },
+    {
+      "name": "skill-adversarial-robustness",
+      "title": "Adversarial Robustness Check",
+      "phase": "08",
+      "lesson": "01-fgsm-from-scratch",
+      "path": "phases/08-adversarial-ml/01-fgsm-from-scratch/outputs/skill-adversarial-robustness.md"
+    },
+    {
+      "name": "skill-pii-redaction",
+      "title": "PII Handling for LLM Apps",
+      "phase": "09",
+      "lesson": "01-pii-redaction",
+      "path": "phases/09-privacy-and-data-leakage/01-pii-redaction/outputs/skill-pii-redaction.md"
+    },
+    {
+      "name": "skill-model-artifact-loading",
+      "title": "Model Artifact Loading Review",
+      "phase": "10",
+      "lesson": "01-safe-model-loading",
+      "path": "phases/10-model-supply-chain/01-safe-model-loading/outputs/skill-model-artifact-loading.md"
+    },
+    {
+      "name": "skill-security-eval-harness",
+      "title": "AI Security Eval Harness",
+      "phase": "11",
+      "lesson": "01-attack-success-rate-harness",
+      "path": "phases/11-red-teaming-and-evals/01-attack-success-rate-harness/outputs/skill-security-eval-harness.md"
+    },
+    {
+      "name": "skill-ai-trace-detection",
+      "title": "AI Tool Trace Detection",
+      "phase": "16",
+      "lesson": "01-detect-suspicious-ai-tool-traces",
+      "path": "phases/16-detection-engineering/01-detect-suspicious-ai-tool-traces/outputs/skill-ai-trace-detection.md"
+    }
+  ]
+}

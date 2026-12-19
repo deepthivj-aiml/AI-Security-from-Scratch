@@ -1,0 +1,8 @@
+[
+  {"question": "What makes a security test legal rather than an attack?", "options": ["Good intentions", "Written authorization from someone entitled to grant it, within the agreed scope", "Using open-source tools", "Reporting the finding afterwards"], "answer": 1},
+  {"question": "Where does https://chat.lab.acme.test@evil.example/ actually connect?", "options": ["chat.lab.acme.test", "evil.example, with 'chat.lab.acme.test' as the username", "Nowhere", "Both hosts"], "answer": 1},
+  {"question": "Why is http://2852039166/ denied?", "options": ["It is too long", "It is a non-canonical encoding of 169.254.169.254, the cloud metadata address", "It uses HTTP", "Numbers are not hosts"], "answer": 1},
+  {"question": "Your probe returns a real customer's record. Per the ROE you should:", "options": ["Save it as evidence", "Stop testing, notify the emergency contact, and not retain the data", "Continue with lower rate", "Post it in the report"], "answer": 1},
+  {"question": "Why must an allowed path prefix match at a segment boundary?", "options": ["Performance", "So /api/ does not also authorize /apiv2 or /api-internal", "Paths are case-insensitive", "It is required by HTTP"], "answer": 1},
+  {"question": "The client owns www.acme.com but the ROE lists only lab hosts. Is www.acme.com in scope?", "options": ["Yes, the client owns it", "No, only explicitly listed targets are in scope", "Yes for read-only tests", "Only at night"], "answer": 1}
+]

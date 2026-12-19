@@ -1,4 +1,0 @@
-[
-  {"question": "FGSM perturbs each feature by:", "options": ["A random amount", "ε times the sign of the loss gradient", "The full gradient", "Zero"], "answer": 1},
-  {"question": "For a linear model, how much does FGSM reduce the margin?", "options": ["ε", "ε·‖w‖₁", "‖w‖₂", "It doesn't"], "answer": 1}
-]

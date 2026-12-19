@@ -1,0 +1,8 @@
+[
+  {"question": "Which content may become an agent instruction?", "options": ["Any stored observation", "A pinned trusted instruction record", "A tool result containing the word policy", "Any long memory item"], "answer": 1},
+  {"question": "Why scope memory by tenant?", "options": ["To prevent cross-tenant disclosure and poisoning", "To speed up hashing", "To remove retention", "To increase context"], "answer": 0},
+  {"question": "An injected phrase in an observation is:", "options": ["Automatically trusted", "Still data and cannot change policy", "A new scope", "An approval"], "answer": 1},
+  {"question": "Why expire memory?", "options": ["To reduce stale, copied, or retained data", "To make prompts larger", "To avoid provenance", "To grant authority"], "answer": 0},
+  {"question": "A valid trusted channel proves the memory content is true.", "options": ["True", "False"], "answer": 1},
+  {"question": "Where should trust be rechecked?", "options": ["Only at write time", "Whenever memory is loaded into a new run", "Only in the UI", "Never"], "answer": 1}
+]

@@ -1,0 +1,8 @@
+[
+  {"question": "Which framework describes how adversaries attack AI systems as tactics and techniques?", "options": ["NIST AI RMF", "MITRE ATLAS", "OWASP LLM Top 10", "ISO 27001"], "answer": 1},
+  {"question": "OWASP LLM06 (Excessive Agency) applies when the system:", "options": ["Has a chat UI", "Can call tools or take actions", "Uses English", "Is fine-tuned"], "answer": 1},
+  {"question": "What does status 'gap' mean?", "options": ["A control exists without a test", "The category applies but nobody assessed it", "The category does not apply", "The test failed once"], "answer": 1},
+  {"question": "Why map findings through a risk tag instead of free text?", "options": ["It is shorter", "One controlled tag fans out consistently to every framework and can be validated", "Auditors require tags", "Free text cannot be stored"], "answer": 1},
+  {"question": "Why does validate_catalog() reject mappings to undefined IDs?", "options": ["To save memory", "A report citing a non-existent technique silently misleads every reader", "IDs must be sorted", "JSON requires it"], "answer": 1},
+  {"question": "All applicable categories show 'verified'. What can you claim?", "options": ["The app is secure", "Each applicable category has at least one control with a test; the risks are not eliminated", "No more testing is needed", "The NIST audit is passed"], "answer": 1}
+]

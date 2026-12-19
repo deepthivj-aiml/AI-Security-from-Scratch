@@ -1,0 +1,8 @@
+[
+  {"question": "FGSM perturbs each feature by:", "options": ["A random amount", "ε times the sign of the loss gradient", "The full gradient", "Zero"], "answer": 1},
+  {"question": "For a linear model, how much does FGSM reduce the margin?", "options": ["ε", "ε·‖w‖₁", "‖w‖₂", "It doesn't"], "answer": 1},
+  {"question": "What must accompany a robustness claim?", "options": ["Norm, epsilon, attack strength, and test set", "Only clean accuracy", "A model name", "A larger prompt"], "answer": 0},
+  {"question": "Why is PGD stronger than FGSM?", "options": ["It uses multiple constrained optimization steps", "It removes gradients", "It has no threat model", "It changes labels"], "answer": 0},
+  {"question": "What cost did adversarial training show?", "options": ["A small clean-accuracy tradeoff", "No code changes", "Guaranteed certification", "No attack surface"], "answer": 0},
+  {"question": "Robustness at one epsilon implies robustness at all epsilon values.", "options": ["True", "False"], "answer": 1}
+]

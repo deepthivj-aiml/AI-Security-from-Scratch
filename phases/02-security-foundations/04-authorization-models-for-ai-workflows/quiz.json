@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What does RBAC primarily evaluate?",
+    "options": [
+      "Whether a role grants an action",
+      "Whether a resource belongs to the same tenant",
+      "Whether a user owns a particular record",
+      "Whether the model believes an action is safe"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which is an ABAC check in this lesson?",
+    "options": [
+      "A role is called support-agent",
+      "The principal's clearance is at least the resource classification",
+      "The model generated the correct JSON",
+      "The resource ID is a UUID"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which is a relationship-based authorization rule?",
+    "options": [
+      "Deny unknown actions",
+      "A caller may update only a ticket they own, unless they are an authorized lead",
+      "A key is hashed before lookup",
+      "A session has a timeout"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why must the backend resolve tenant and owner attributes?",
+    "options": [
+      "Model output is faster than a database",
+      "Client- or model-supplied values are untrusted and may enable cross-tenant access",
+      "Roles cannot be stored",
+      "Authorization needs no resource data"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What should happen for an unknown action?",
+    "options": [
+      "Allow it if the principal has any role",
+      "Ask the model for confirmation",
+      "Deny by default",
+      "Map it to the closest known action"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Why bind an allow decision to the exact request?",
+    "options": [
+      "So it can be reused across sessions",
+      "So an allow for one action or resource cannot authorize a changed action or resource",
+      "To hide tenant IDs",
+      "To avoid resolving resources"
+    ],
+    "answer": 1
+  }
+]

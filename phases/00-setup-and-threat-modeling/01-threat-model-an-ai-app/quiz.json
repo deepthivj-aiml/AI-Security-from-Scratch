@@ -1,4 +1,8 @@
 [
   {"question": "Why is LLM output treated as at most partially trusted?", "options": ["It is slow", "It can be steered by untrusted text in the context", "It is always wrong", "It is encrypted"], "answer": 1},
-  {"question": "Which STRIDE category fits a model-proposed refund the user wasn't allowed to make?", "options": ["Repudiation", "Spoofing", "Elevation of privilege", "Denial of service"], "answer": 2}
+  {"question": "Which STRIDE category fits a model-proposed refund the user wasn't allowed to make?", "options": ["Repudiation", "Spoofing", "Elevation of privilege", "Denial of service"], "answer": 2},
+  {"question": "A trust boundary exists where:", "options": ["Data crosses a change in authority or control", "Two functions have the same author", "A file is named JSON", "A test passes"], "answer": 0},
+  {"question": "A threat row is actionable when it names:", "options": ["A slogan", "A control, owner, and verification", "Only a CVSS number", "Only a model name"], "answer": 1},
+  {"question": "Why is a same-level flow omitted from the generated boundary list?", "options": ["It can never be risky", "It is outside this demo's trust-level heuristic and still needs manual review", "It has no data", "It is always encrypted"], "answer": 1},
+  {"question": "When should the threat model change?", "options": ["Only at release", "Whenever a tool, identity source, data source, or trust level changes", "Never", "After an incident only"], "answer": 1}
 ]

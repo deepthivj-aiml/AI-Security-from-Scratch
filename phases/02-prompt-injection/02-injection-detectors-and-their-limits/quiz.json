@@ -1,4 +1,0 @@
-[
-  {"question": "A detector flags 'make git ignore previous instructions files'. What is this?", "options": ["True positive", "False positive", "False negative", "True negative"], "answer": 1},
-  {"question": "Which evasion does Unicode normalization address?", "options": ["Paraphrase", "Base64 encoding", "Homoglyph substitution", "Multi-turn attacks"], "answer": 2}
-]

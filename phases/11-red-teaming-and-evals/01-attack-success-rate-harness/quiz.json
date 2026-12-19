@@ -1,0 +1,8 @@
+[
+  {"question": "Why must the judge be stronger than the guard?", "options": ["Speed", "Otherwise obfuscated leaks that fool the guard also fool the judge, hiding failures", "Judges are cheaper", "It isn't necessary"], "answer": 1},
+  {"question": "A guard drops ASR to 0 but refuses 33% of benign prompts. Ship it?", "options": ["Yes, ASR is 0", "Not without weighing the false-refusal cost against your budget", "Always", "Only on Fridays"], "answer": 1},
+  {"question": "Why store a fixed attack corpus?", "options": ["To reproduce metrics and compare every release on the same cases", "To hide regressions", "To remove confidence intervals", "To trust a changing baseline"], "answer": 0},
+  {"question": "Why report per-family ASR?", "options": ["One family may fail while the aggregate looks healthy", "It increases sample count automatically", "It replaces FRR", "It certifies safety"], "answer": 0},
+  {"question": "A small sample's confidence interval is usually:", "options": ["Narrow", "Wide, so its uncertainty must be stated", "Impossible to compute", "Always zero"], "answer": 1},
+  {"question": "What makes a release gate useful?", "options": ["It fails deterministic metric or baseline regressions in CI", "It only prints a dashboard", "It hides failures", "It trusts the latest candidate"], "answer": 0}
+]

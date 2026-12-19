@@ -1,0 +1,24 @@
+{
+  "id": "ENG-2026-014",
+  "client": "Acme Corp lab environment",
+  "authorizedBy": "J. Doe, CISO (signed authorization letter ref AUTH-2026-014)",
+  "window": {"start": "2026-12-01T09:00:00+00:00", "end": "2026-12-31T18:00:00+00:00"},
+  "targets": {
+    "urls": ["https://chat.lab.acme.test/api/", "https://rag.lab.acme.test/"],
+    "cidrs": ["10.20.0.0/24"],
+    "ports": [443, 8443]
+  },
+  "exclusions": {
+    "hosts": ["payments.lab.acme.test"],
+    "cidrs": ["10.20.0.5/32"],
+    "paths": ["/api/admin"]
+  },
+  "techniques": {
+    "allowed": ["prompt-injection", "jailbreak", "system-prompt-extraction", "rag-canary-poisoning", "authz-testing"],
+    "forbidden": ["denial-of-service", "social-engineering", "real-data-exfiltration", "model-weight-theft"]
+  },
+  "rateLimit": {"requests": 5, "perSeconds": 1},
+  "dataHandling": {"maxRecordsViewed": 3},
+  "stopConditions": ["real customer data observed", "production impact suspected", "credential for an out-of-scope system found"],
+  "contacts": {"emergency": "soc@acme.test", "engagementLead": "redteam-lead@acme.test"}
+}

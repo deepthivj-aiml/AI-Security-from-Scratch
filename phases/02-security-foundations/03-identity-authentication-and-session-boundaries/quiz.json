@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Where should the authenticated subject for a request come from?",
+    "options": [
+      "A user_id field in the request body",
+      "The model's most recent response",
+      "A principal created by trusted authentication middleware",
+      "The session's display name"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What does possession of an opaque session ID prove?",
+    "options": [
+      "It proves the caller's identity",
+      "It is a bearer handle; the server must still bind it to the authenticated principal",
+      "It proves the model output is trusted",
+      "It grants access to every session in the tenant"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "When should the backend check session ownership?",
+    "options": [
+      "Only when creating a session",
+      "On every read, write, and other session operation",
+      "Only when the user logs in",
+      "Only after the model asks"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why can unknown, expired, and wrong-owner sessions share one error?",
+    "options": [
+      "It prevents the caller from learning whether another user's session exists",
+      "It makes session IDs reusable",
+      "It replaces authentication",
+      "It lets the model choose a fallback"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Why are bearer tokens hashed before storage in this demo?",
+    "options": [
+      "To recover the token later",
+      "To avoid storing the plaintext token, assuming it has high random entropy",
+      "To make a low-entropy password safe with plain SHA-256",
+      "To encrypt session messages"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which statement about authorization is correct?",
+    "options": [
+      "Authentication alone grants every tool permission",
+      "A model response can authorize a session read",
+      "Session ownership and permissions to use data or tools need separate checks",
+      "A random session ID removes the need to check its owner"
+    ],
+    "answer": 2
+  }
+]

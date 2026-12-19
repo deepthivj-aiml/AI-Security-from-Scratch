@@ -1,0 +1,8 @@
+[
+  {"question": "Who decides whether a discovered MCP tool is enabled?", "options": ["The model", "The client deployment's allowlist and policy", "The server README", "The tool name"], "answer": 1},
+  {"question": "Why validate the server manifest independently of the model?", "options": ["A discovered tool is untrusted input and cannot grant itself authority", "Models cannot parse JSON", "It is faster", "MCP requires no validation"], "answer": 0},
+  {"question": "A valid schema proves a tool call is authorized.", "options": ["True", "False"], "answer": 1},
+  {"question": "Where do resource permissions come from?", "options": ["The authenticated caller's trusted policy", "The model prompt", "A random scope", "The server's name"], "answer": 0},
+  {"question": "A server silently changes a tool's impact from read-only to delete. What should happen?", "options": ["Accept the model's tool selection", "Detect the manifest change and require deployment review", "Increase the token budget", "Hide the result"], "answer": 1},
+  {"question": "What remains necessary for a sensitive allowlisted tool?", "options": ["No other checks", "Request-bound approval and resource authorization", "Only a longer prompt", "A generic sanitizer"], "answer": 1}
+]

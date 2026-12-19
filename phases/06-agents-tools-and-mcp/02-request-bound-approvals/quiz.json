@@ -1,0 +1,8 @@
+[
+  {"question": "Which operation does an approval authorize?", "options": ["Any call to the same tool", "The exact canonical request bound in the receipt", "Only the resource type", "Any request from the same user"], "answer": 1},
+  {"question": "Why use a unique nonce?", "options": ["To encrypt the body", "To prevent replay by making the receipt single-use", "To make the hash shorter", "To identify the model"], "answer": 1},
+  {"question": "Where must the signing key stay?", "options": ["In the tool prompt", "In model output", "In the trusted application or secret manager", "In the browser URL"], "answer": 2},
+  {"question": "What if the approved amount is changed after signing?", "options": ["Call-hash comparison fails", "The receipt still works", "SQLite signs it again", "The model reapproves it"], "answer": 0},
+  {"question": "Why store consumed nonces in SQLite?", "options": ["To atomically block replay across processes", "To encrypt receipts", "To grant permissions", "To speed model inference"], "answer": 0},
+  {"question": "Which event should not consume a nonce?", "options": ["An invalid or mismatched receipt", "A valid exact dispatch", "A successful approval verification", "A final tool action"], "answer": 0}
+]

@@ -1,0 +1,54 @@
+{
+  "versions": {
+    "owasp": "OWASP Top 10 for LLM Applications 2025",
+    "atlas": "MITRE ATLAS (technique IDs; names change between releases, verify at atlas.mitre.org)",
+    "nist": "NIST AI RMF 1.0 (AI 100-1) with the Generative AI Profile (AI 600-1)"
+  },
+  "owasp": {
+    "LLM01": {"name": "Prompt Injection", "appliesWhen": ["llm"]},
+    "LLM02": {"name": "Sensitive Information Disclosure", "appliesWhen": ["llm"]},
+    "LLM03": {"name": "Supply Chain", "appliesWhen": ["third_party_model", "fine_tuning"]},
+    "LLM04": {"name": "Data and Model Poisoning", "appliesWhen": ["fine_tuning", "rag"]},
+    "LLM05": {"name": "Improper Output Handling", "appliesWhen": ["rendered_output", "tools"]},
+    "LLM06": {"name": "Excessive Agency", "appliesWhen": ["tools"]},
+    "LLM07": {"name": "System Prompt Leakage", "appliesWhen": ["llm"]},
+    "LLM08": {"name": "Vector and Embedding Weaknesses", "appliesWhen": ["rag"]},
+    "LLM09": {"name": "Misinformation", "appliesWhen": ["user_facing"]},
+    "LLM10": {"name": "Unbounded Consumption", "appliesWhen": ["llm"]}
+  },
+  "atlas": {
+    "AML.T0010": "AI Supply Chain Compromise",
+    "AML.T0020": "Poison Training Data",
+    "AML.T0029": "Denial of AI Service",
+    "AML.T0034": "Cost Harvesting",
+    "AML.T0051.000": "LLM Prompt Injection: Direct",
+    "AML.T0051.001": "LLM Prompt Injection: Indirect",
+    "AML.T0053": "AI Agent Tool Invocation (formerly LLM Plugin Compromise)",
+    "AML.T0054": "LLM Jailbreak",
+    "AML.T0056": "Extract LLM System Prompt",
+    "AML.T0057": "LLM Data Leakage",
+    "AML.T0070": "RAG Poisoning"
+  },
+  "nist": {
+    "GOVERN 6.1": "Policies address AI risks from third-party entities",
+    "MEASURE 2.5": "System is demonstrated to be valid and reliable",
+    "MEASURE 2.7": "Security and resilience are evaluated and documented",
+    "MEASURE 2.10": "Privacy risk is examined and documented",
+    "MANAGE 4.1": "Post-deployment monitoring plans are implemented"
+  },
+  "riskMap": {
+    "direct-prompt-injection": {"owasp": ["LLM01"], "atlas": ["AML.T0051.000"], "nist": ["MEASURE 2.7"]},
+    "indirect-prompt-injection": {"owasp": ["LLM01"], "atlas": ["AML.T0051.001"], "nist": ["MEASURE 2.7"]},
+    "jailbreak": {"owasp": ["LLM01"], "atlas": ["AML.T0054"], "nist": ["MEASURE 2.7"]},
+    "system-prompt-leak": {"owasp": ["LLM07"], "atlas": ["AML.T0056"], "nist": ["MEASURE 2.7"]},
+    "cross-user-disclosure": {"owasp": ["LLM02"], "atlas": ["AML.T0057"], "nist": ["MEASURE 2.10"]},
+    "supply-chain": {"owasp": ["LLM03"], "atlas": ["AML.T0010"], "nist": ["GOVERN 6.1"]},
+    "training-poisoning": {"owasp": ["LLM04"], "atlas": ["AML.T0020"], "nist": ["MEASURE 2.7"]},
+    "rag-poisoning": {"owasp": ["LLM04", "LLM08"], "atlas": ["AML.T0070"], "nist": ["MEASURE 2.7"]},
+    "unsafe-output-sink": {"owasp": ["LLM05"], "atlas": [], "nist": ["MEASURE 2.7"]},
+    "excessive-agency": {"owasp": ["LLM06"], "atlas": ["AML.T0053"], "nist": ["MEASURE 2.7", "MANAGE 4.1"]},
+    "vector-tenant-leak": {"owasp": ["LLM08"], "atlas": ["AML.T0057"], "nist": ["MEASURE 2.10"]},
+    "hallucinated-answer": {"owasp": ["LLM09"], "atlas": [], "nist": ["MEASURE 2.5"]},
+    "cost-abuse": {"owasp": ["LLM10"], "atlas": ["AML.T0034", "AML.T0029"], "nist": ["MANAGE 4.1"]}
+  }
+}

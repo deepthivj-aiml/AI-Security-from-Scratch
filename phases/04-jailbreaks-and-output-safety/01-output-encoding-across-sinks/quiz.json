@@ -1,0 +1,8 @@
+[
+  {"question": "Why is there no universal output sanitizer?", "options": ["Each sink has different syntax and context rules", "All sanitizers are slow", "JSON is always safe", "Models do not produce punctuation"], "answer": 0},
+  {"question": "What is the correct SQL boundary?", "options": ["Escape quotes manually", "Remove semicolons", "Use placeholders with separate parameters", "Ask the model to avoid injection"], "answer": 2},
+  {"question": "Why use an argv list for a process?", "options": ["It makes the program trusted", "It keeps each value one argument without shell parsing", "It automatically authorizes paths", "It encrypts arguments"], "answer": 1},
+  {"question": "What does contextual HTML escaping prevent?", "options": ["Model-generated text becoming markup in that context", "Every harmful sentence", "SQL authorization failures", "Process execution"], "answer": 0},
+  {"question": "Why validate JSON fields before downstream use?", "options": ["Parsing alone does not prove the expected contract or types", "JSON is always trusted", "It encrypts content", "It grants scopes"], "answer": 0},
+  {"question": "Parameterized SQL still requires:", "options": ["Row and tenant authorization", "No tests", "Model approval", "Shell escaping"], "answer": 0}
+]

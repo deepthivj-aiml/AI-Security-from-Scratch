@@ -1,0 +1,8 @@
+[
+  {"question": "What makes indirect prompt injection 'indirect'?", "options": ["It uses Unicode", "The payload arrives in content the model reads, not from the user", "It targets the GPU", "It needs model weights"], "answer": 1},
+  {"question": "Why do fixed delimiters fail?", "options": ["They are too long", "The attacker can include the closing delimiter in their text", "Models ignore all delimiters", "They break JSON"], "answer": 1},
+  {"question": "Which defense does not depend on the model obeying anything?", "options": ["Fixed delimiters", "Nonce delimiters", "Removing tools from the model that reads untrusted text", "A stronger system prompt"], "answer": 2},
+  {"question": "What is capability separation?", "options": ["Giving the reader only the authority needed for reading", "A special delimiter", "A larger model", "A second system prompt"], "answer": 0},
+  {"question": "Why does a nonce delimiter improve on a fixed one?", "options": ["The payload cannot predict the closing marker", "It encrypts all text", "It is a policy engine", "It removes the need for tests"], "answer": 0},
+  {"question": "Can isolation stop the model from producing a manipulated summary?", "options": ["Yes, completely", "No; it only removes action authority", "Only with JSON", "Only after a reboot"], "answer": 1}
+]

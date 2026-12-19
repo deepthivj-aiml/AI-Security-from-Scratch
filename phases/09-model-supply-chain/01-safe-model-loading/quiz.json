@@ -1,4 +1,0 @@
-[
-  {"question": "Why is pickle.load dangerous on downloaded files?", "options": ["It is slow", "Opcodes like REDUCE can call arbitrary functions such as os.system", "It corrupts floats", "It needs a GPU"], "answer": 1},
-  {"question": "Why must a scanner not just use 'the last two strings' for STACK_GLOBAL?", "options": ["Strings can be fetched from the memo, so decoys can hide the real import", "STACK_GLOBAL takes three args", "Strings are encrypted", "It is fine"], "answer": 0}
-]
