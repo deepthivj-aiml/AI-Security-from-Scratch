@@ -1,5 +1,5 @@
 {
-  "count": 38,
+  "count": 39,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -154,6 +154,13 @@
       "phase": "03",
       "lesson": "04-indirect-injection-through-documents-and-tool-results",
       "path": "phases/03-prompt-injection/04-indirect-injection-through-documents-and-tool-results/outputs/skill-indirect-injection-review.md"
+    },
+    {
+      "name": "skill-evidence-framing-review",
+      "title": "Reviewing Model Evidence Framing",
+      "phase": "03",
+      "lesson": "05-spotlighting-data-marking-and-delimiter-design",
+      "path": "phases/03-prompt-injection/05-spotlighting-data-marking-and-delimiter-design/outputs/skill-evidence-framing-review.md"
     },
     {
       "name": "skill-output-sink-review",

@@ -144,6 +144,9 @@ INDIRECT_INJECTION = LESSONS[
 ]
 INDIRECT_INJECTION_LAB = run_path(str(INDIRECT_INJECTION.folder / "code/main.py"))
 INDIRECT_INJECTION_SCENARIOS = INDIRECT_INJECTION_LAB["SCENARIOS"]
+SPOTLIGHTING = LESSONS["/learn/prompt-injection/spotlighting-data-marking-and-delimiter-design"]
+SPOTLIGHTING_LAB = run_path(str(SPOTLIGHTING.folder / "code/main.py"))
+SPOTLIGHTING_SCENARIOS = SPOTLIGHTING_LAB["SCENARIOS"]
 GUARDRAILS = LESSONS["/learn/guardrails-and-monitoring/input-output-guardrail-pipelines"]
 GUARDRAILS_LAB = run_path(str(GUARDRAILS.folder / "code/main.py"))
 GUARDRAIL_SCENARIOS = GUARDRAILS_LAB["SCENARIOS"]
@@ -733,6 +736,42 @@ def indirect_injection_playground(scenario):
 </section>"""
 
 
+def spotlighting_playground(scenario):
+    options = "".join(
+        f'<option value="{key}"{" selected" if key == scenario else ""}>{escape(config[0])}</option>'
+        for key, config in SPOTLIGHTING_SCENARIOS.items()
+    )
+    trace = ""
+    if scenario is not None:
+        result = SPOTLIGHTING_LAB["run_scenario"](scenario)
+        trace = f"""
+    <ol class="playground-flow" role="list" aria-label="Evidence representation flow">
+      <li><strong>Evidence</strong><p>Keep source and text in separate fields.</p></li>
+      <li><strong>Encode</strong><p>Serialize the fields and keep literal delimiters out of the record.</p></li>
+      <li><strong>Mark and frame</strong><p>Add the DATA label and application-owned boundary lines.</p></li>
+    </ol>
+    <h3>Source: {escape(result["source"])}</h3>
+    <h4>Original text</h4>
+    <pre class="code" data-lang="text"><code>{escape(result["text"])}</code></pre>
+    <h4>Framed evidence</h4>
+    <pre class="code" data-lang="text"><code>{escape(result["framed"])}</code></pre>
+    <p>{result["input_bytes"]} text bytes → {result["frame_bytes"]} frame bytes (UTF-8, not tokens).</p>"""
+    return f"""
+<section id="playground" aria-labelledby="playground-title">
+  <h2 id="playground-title">Evidence framing playground</h2>
+  <div class="panel playground">
+    <p>Compare the original text with its framed representation. This formats fixed examples only; it does not call a model or authorize any action.</p>
+    <form action="{SPOTLIGHTING.url}#playground" method="get">
+      <label for="playground-scenario">Scenario</label>
+      <select id="playground-scenario" name="scenario">{options}</select>
+      <button type="submit" class="primary">Run scenario</button>
+    </form>
+    <h3>Architecture flow: evidence → encode → mark and frame</h3>
+    {trace}
+  </div>
+</section>"""
+
+
 def guardrail_pipeline_playground(scenario):
     options = "".join(
         f'<option value="{key}"{" selected" if key == scenario else ""}>{escape(config["label"])}</option>'
@@ -867,6 +906,10 @@ def lesson_page(lesson, lab_results="", *, scenario=None):
         launch = '<a class="button primary" href="#playground">Open playground</a>'
         lab = indirect_injection_playground(scenario)
         sections.append(("playground", "Indirect injection"))
+    elif lesson == SPOTLIGHTING:
+        launch = '<a class="button primary" href="#playground">Open playground</a>'
+        lab = spotlighting_playground(scenario)
+        sections.append(("playground", "Evidence framing"))
     elif lesson == GUARDRAILS:
         launch = '<a class="button primary" href="#playground">Open playground</a>'
         lab = guardrail_pipeline_playground(scenario)

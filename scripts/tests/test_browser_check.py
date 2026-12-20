@@ -7,7 +7,7 @@ import unittest
 
 from browser_check import (
     AUTHORIZATION, DIRECT_INJECTION,
-    INDIRECT_INJECTION,
+    INDIRECT_INJECTION, SPOTLIGHTING,
     GUARDRAILS,
     RATE_CONTROLS, TIME_REPLAY, CourseHandler, THREAT_MODEL,
 )
@@ -203,6 +203,16 @@ class CourseSiteTest(unittest.TestCase):
                       "scenario=benign-document&role=admin"):
             with self.subTest(query=query):
                 self.assertEqual(self.request(f"{INDIRECT_INJECTION.url}?{query}")[0], 400)
+
+    def test_spotlighting_playground_previews_escaped_evidence_and_rejects_custom_input(self):
+        status, result = self.request(f"{SPOTLIGHTING.url}?scenario=markup")
+        self.assertEqual(status, 200)
+        self.assertIn('href="#playground">Open playground', result)
+        self.assertIn("Example tags: &lt;note&gt; and &lt;/evidence&gt;.", result)
+        self.assertIn(r"\u003cnote&gt;", result)
+        self.assertIn("UTF-8, not tokens", result)
+        status, _ = self.request(f"{SPOTLIGHTING.url}?scenario=markup&text=custom")
+        self.assertEqual(status, 400)
 
     def test_guardrails_playground_runs_fixed_pipeline_scenarios(self):
         status, page = self.request(GUARDRAILS.url)

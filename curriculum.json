@@ -1072,6 +1072,26 @@
       ]
     },
     {
+      "path": "phases/03-prompt-injection/05-spotlighting-data-marking-and-delimiter-design",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": [
+        "phases/03-prompt-injection/04-indirect-injection-through-documents-and-tool-results"
+      ],
+      "tags": ["prompt-injection", "spotlighting", "data-marking", "serialization", "provenance"],
+      "objectives": [
+        "Distinguish labeling and delimiting evidence from granting authority",
+        "Serialize source metadata and exact text in an unambiguous frame",
+        "Verify structural invariants separately from model and authorization behavior"
+      ],
+      "exercises": [
+        "Measure representation overhead for a longer passage",
+        "Test a context budget at the multilingual input boundary",
+        "Compare native structured messages with delimited evidence"
+      ]
+    },
+    {
       "path": "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines",
       "type": "Build",
       "timeMinutes": 75,

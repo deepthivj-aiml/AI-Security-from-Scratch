@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 from build_static_site import build
+from course_pages import SPOTLIGHTING, SPOTLIGHTING_SCENARIOS
 
 
 class StaticSiteTest(unittest.TestCase):
@@ -32,6 +33,10 @@ class StaticSiteTest(unittest.TestCase):
             self.assertIn("poisoned-document", indirect)
             self.assertIn("poisoned-tool-result", indirect)
             self.assertIn("Task-scoped registry", indirect["poisoned-tool-result"])
+            spotlighting = playgrounds[f"/course{SPOTLIGHTING.url}"]
+            self.assertEqual(set(spotlighting), set(SPOTLIGHTING_SCENARIOS))
+            self.assertIn(f'action="/course{SPOTLIGHTING.url}#playground"', spotlighting["unicode"])
+            self.assertIn(r"Caf\u00e9", spotlighting["unicode"])
             static_index = json.loads((output / "api/lessons.json").read_text(encoding="utf-8"))
             self.assertTrue(all(record["url"].startswith("/course/") for record in static_index))
             self.assertIn("https://owner.github.io/course/learn/", (output / "llms-full.txt").read_text(encoding="utf-8"))

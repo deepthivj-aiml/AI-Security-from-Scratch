@@ -1,0 +1,32 @@
+[
+  {
+    "question": "What does spotlighting help a model distinguish?",
+    "options": ["Server-side authorization state", "Untrusted evidence from instructions", "Verified tool effects", "The actual identity of a document author"],
+    "answer": 1
+  },
+  {
+    "question": "Why does the lab encode the less-than character after JSON serialization?",
+    "options": ["To prevent literal envelope tags in the record without changing its decoded values", "To rank the passage higher", "To authenticate the evidence", "To grant permission to tools"],
+    "answer": 0
+  },
+  {
+    "question": "Which observation demonstrates a correct round trip?",
+    "options": ["The model cites the passage", "The frame is shorter than the input", "Both decoded fields exactly match the originals", "The passage contains no markup"],
+    "answer": 2
+  },
+  {
+    "question": "How should you estimate the deployed model's context cost?",
+    "options": ["Count the framing tags", "Use the deployment's tokenizer on the final representation", "Count lines in the retrieved document", "Treat each byte as one token"],
+    "answer": 1
+  },
+  {
+    "question": "What does the source ID tell you?",
+    "options": ["The content is accurate", "The source has permission to call tools", "The text can be promoted to system instructions", "Which retrieved record the evidence came from"],
+    "answer": 3
+  },
+  {
+    "question": "Where is a proposed tool call authorized?",
+    "options": ["In the application at the execution boundary", "In the evidence opening tag", "In the serializer's data prefix", "In the model's interpretation of the passage"],
+    "answer": 0
+  }
+]

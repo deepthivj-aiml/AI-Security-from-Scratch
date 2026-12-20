@@ -17,6 +17,7 @@ from course_pages import (  # noqa: E402
     projects_page, resources_page, roadmap_page,
     DIRECT_INJECTION, DIRECT_INJECTION_SCENARIOS,
     INDIRECT_INJECTION, INDIRECT_INJECTION_SCENARIOS,
+    SPOTLIGHTING, SPOTLIGHTING_SCENARIOS,
     GUARDRAILS, GUARDRAIL_SCENARIOS,
 )
 
@@ -121,6 +122,7 @@ def build(output, base_path, site_origin):
         (TIME_REPLAY, TIME_REPLAY_SCENARIOS, lambda key: lesson_page(TIME_REPLAY, scenario=key)),
         (DIRECT_INJECTION, DIRECT_INJECTION_SCENARIOS, lambda key: lesson_page(DIRECT_INJECTION, scenario=key)),
         (INDIRECT_INJECTION, INDIRECT_INJECTION_SCENARIOS, lambda key: lesson_page(INDIRECT_INJECTION, scenario=key)),
+        (SPOTLIGHTING, SPOTLIGHTING_SCENARIOS, lambda key: lesson_page(SPOTLIGHTING, scenario=key)),
         (GUARDRAILS, GUARDRAIL_SCENARIOS, lambda key: lesson_page(GUARDRAILS, scenario=key)),
     ):
         playgrounds[base_path + lesson.url] = {}

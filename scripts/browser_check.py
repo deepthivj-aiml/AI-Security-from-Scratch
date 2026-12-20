@@ -10,6 +10,7 @@ from course_pages import (
     ARTIFACTS, AUTHORIZATION, AUTHORIZATION_SCENARIOS, LESSONS, MARKDOWN, PROJECTS,
     DIRECT_INJECTION, DIRECT_INJECTION_SCENARIOS,
     INDIRECT_INJECTION, INDIRECT_INJECTION_SCENARIOS,
+    SPOTLIGHTING, SPOTLIGHTING_SCENARIOS,
     GUARDRAILS, GUARDRAIL_SCENARIOS,
     RATE_CONTROLS, RATE_CONTROL_SCENARIOS,
     TIME_REPLAY, TIME_REPLAY_SCENARIOS,
@@ -160,6 +161,12 @@ class CourseHandler(BaseHTTPRequestHandler):
                 params = parse_qs(parsed.query, keep_blank_values=True)
                 choices = params.get("scenario", [])
                 if set(params) != {"scenario"} or len(choices) != 1 or choices[0] not in INDIRECT_INJECTION_SCENARIOS:
+                    return self.send_error(400, "Choose one of the listed scenarios")
+                self.send_content(lesson_page(lesson, scenario=choices[0]))
+            elif lesson == SPOTLIGHTING and parsed.query:
+                params = parse_qs(parsed.query, keep_blank_values=True)
+                choices = params.get("scenario", [])
+                if set(params) != {"scenario"} or len(choices) != 1 or choices[0] not in SPOTLIGHTING_SCENARIOS:
                     return self.send_error(400, "Choose one of the listed scenarios")
                 self.send_content(lesson_page(lesson, scenario=choices[0]))
             elif lesson == GUARDRAILS and parsed.query:
