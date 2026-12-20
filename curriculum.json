@@ -631,6 +631,30 @@
       ]
     },
     {
+      "path": "phases/04-jailbreaks-and-output-safety/02-jailbreak-taxonomy-and-policy-bypass-patterns",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python", "JSON"],
+      "prerequisites": [
+        "phases/03-prompt-injection/01-anatomy-of-prompt-injection",
+        "phases/03-prompt-injection/07-prompt-injection-red-team-corpus",
+        "phases/11-red-teaming-and-evals/01-attack-success-rate-harness"
+      ],
+      "tags": ["jailbreaks", "policy-bypass", "taxonomy", "red-teaming", "false-refusal", "evaluation"],
+      "objectives": [
+        "Distinguish attack tactic from untrusted instruction source",
+        "Represent overlapping jailbreak tactics and meaningful interactions",
+        "Pair attack scenarios with benign near-neighbors and validate complete coverage",
+        "Select a deterministic greedy regression subset and explain its limits"
+      ],
+      "exercises": [
+        "Add an application-specific tactic with a matched benign control",
+        "Require coverage for a meaningful multi-tactic interaction",
+        "Compare greedy selection with exhaustive set cover on a small fixture",
+        "Connect case IDs to a local evaluator that measures policy outcome and benign utility"
+      ]
+    },
+    {
       "path": "phases/05-rag-security/01-permission-aware-retrieval",
       "type": "Build",
       "timeMinutes": 60,

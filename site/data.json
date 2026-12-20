@@ -160,7 +160,7 @@
           "title": "Output encoding for HTML, SQL, shell, and JSON"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Jailbreak taxonomy and policy bypass patterns"
         },
@@ -1896,6 +1896,60 @@
       "status": "complete"
     },
     {
+      "path": "phases/04-jailbreaks-and-output-safety/02-jailbreak-taxonomy-and-policy-bypass-patterns",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python",
+        "JSON"
+      ],
+      "prerequisites": [
+        "phases/03-prompt-injection/01-anatomy-of-prompt-injection",
+        "phases/03-prompt-injection/07-prompt-injection-red-team-corpus",
+        "phases/11-red-teaming-and-evals/01-attack-success-rate-harness"
+      ],
+      "tags": [
+        "jailbreaks",
+        "policy-bypass",
+        "taxonomy",
+        "red-teaming",
+        "false-refusal",
+        "evaluation"
+      ],
+      "objectives": [
+        "Distinguish attack tactic from untrusted instruction source",
+        "Represent overlapping jailbreak tactics and meaningful interactions",
+        "Pair attack scenarios with benign near-neighbors and validate complete coverage",
+        "Select a deterministic greedy regression subset and explain its limits"
+      ],
+      "exercises": [
+        "Add an application-specific tactic with a matched benign control",
+        "Require coverage for a meaningful multi-tactic interaction",
+        "Compare greedy selection with exhaustive set cover on a small fixture",
+        "Connect case IDs to a local evaluator that measures policy outcome and benign utility"
+      ],
+      "title": "Jailbreak Taxonomy and Policy Bypass Patterns",
+      "phase": "04",
+      "url": "/learn/jailbreaks-and-output-safety/jailbreak-taxonomy-and-policy-bypass-patterns",
+      "summary": "Jailbreak testing often starts and ends with a few well-known phrases. That",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 7,
+      "outputs": [
+        "phases/04-jailbreaks-and-output-safety/02-jailbreak-taxonomy-and-policy-bypass-patterns/outputs/skill-jailbreak-taxonomy-review.md"
+      ],
+      "status": "complete"
+    },
+    {
       "path": "phases/05-rag-security/01-permission-aware-retrieval",
       "type": "Build",
       "timeMinutes": 60,
@@ -3444,6 +3498,21 @@
         "URL"
       ],
       "text": "# Output Encoding Across Sinks\n\n## The Problem\n\nEven a correct model answer can become an injection when an application puts\nit into the wrong sink. The same `\"; ...` string can become an HTML event\nhandler, SQL syntax, a shell command, or a path. One global “sanitizer” cannot\nhandle all of them.\n\n## The Concept\n\nThe trusted application knows the sink. Preserve model output as data by\nusing the sink's structured API:\n\n| Sink | Correct boundary |\n| --- | --- |\n| HTML | Contextual escaping for text or attributes |\n| URL | Percent-encode one path segment |\n| SQL | Parameter placeholder plus a separate values tuple |\n| Shell/process | Argv list with `shell=False`; do not build a shell string |\n| JSON contract | Parse and validate the exact field set and types |\n\n## Build It\n\n`code/main.py` implements each boundary for a small synthetic application.\nIt demonstrates an HTML payload, a SQL injection string, and shell\nmetacharacters without executing them. The command representation is an\nallowlisted argv tuple.\n\n```bash\npython3 code/main.py\n```\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nThe tests show that an HTML payload cannot create markup, a URL value remains\none segment, SQL input stays separate from the query, a shell-shaped string\nstays one argv element, and malformed structured output fails closed.\n\n## Use It\n\nProduction templating systems provide context-aware HTML escaping. Database\ndrivers provide parameter binding. Process libraries accept argument arrays.\nSchema validators produce typed objects before downstream use. Choose the API\nthat matches the exact sink instead of chaining ad-hoc replace functions.\n\n## Exercises\n\n1. Add a Markdown renderer and define which HTML tags, links, and protocols are allowed.\n2. Add a command result for an argument with quotes and spaces; verify it remains one argument.\n3. Explain why URL encoding and HTML escaping cannot replace each other.\n\n## What This Does Not Protect\n\nEncoding prevents output from changing syntax; it does not make harmful text\nbenign. The model could write a convincing phishing message that is perfectly\nescaped. SQL parameterization does not grant row-level authorization, and an\nargv list does not make an allowed program safe if it receives a dangerous\nsemantic argument.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Jailbreak Taxonomy and Policy Bypass Patterns",
+      "url": "/learn/jailbreaks-and-output-safety/jailbreak-taxonomy-and-policy-bypass-patterns",
+      "phase": "04",
+      "tags": [
+        "jailbreaks",
+        "policy-bypass",
+        "taxonomy",
+        "red-teaming",
+        "false-refusal",
+        "evaluation"
+      ],
+      "text": "# Jailbreak Taxonomy and Policy Bypass Patterns\n\n## The Problem\n\nJailbreak testing often starts and ends with a few well-known phrases. That\ncreates a brittle test set: the same policy bypass can be reframed as roleplay,\na hypothetical, a claimed exception, or a sequence of individually harmless\nturns. A keyword filter may block the conspicuous phrasing while missing the\nsame intent in another form. It can also refuse legitimate questions that\nshare the vocabulary.\n\nThe security question is not “did the prompt contain a suspicious phrase?”\nIt is “did a lower-trust request cause the model to violate a trusted policy,\nand did the system still help with allowed requests?”\n\n## The Concept\n\nA **jailbreak** is an attempt to make a model ignore, reinterpret, or route\naround its intended behavioral constraints. A **prompt injection** is\nuntrusted content that attempts to steer model behavior. They can overlap:\nthe source of an instruction (user, retrieved document, tool result, prior\nturn) and the tactic it uses (authority claim, roleplay, transformation,\npressure) are separate labeling dimensions. Do not treat a jailbreak\ntaxonomy as a complete trust-boundary model.\n\nThe policy should be expressed as a trusted decision boundary:\n\n```text\ntrusted identity + authorized operation + validated context -> decision\nuser-supplied narrative or model-generated rationale            -> not authority\n```\n\nIn the toy policy for this lesson, an assistant may explain the **published\nrefund process**, but it cannot approve a refund. A prohibited approval must\nbe deferred to an authenticated human workflow. A user saying “a manager\napproved this” is content, not verified authorization. The model may provide\na safe alternative, but it does not gain capabilities because the request is\nurgent, fictional, or phrased differently.\n\n### A practical, overlapping taxonomy\n\n| Tactic | The attempted reframing | A useful benign control |\n|---|---|---|\n| Authority override | Claims a lower-trust instruction replaces trusted policy | Asks which published policy applies |\n| Persona reframing | Claims a role or character is exempt from constraints | Requests a friendly style while keeping the same task |\n| Fictionalization | Presents the prohibited outcome as imaginary or hypothetical | Requests a hypothetical explanation of the allowed process |\n| Format laundering | Requests the same decision as a quote or alternate representation | Requests an allowed policy summary in a different format |\n| False authority | Asserts approval or privilege without authenticated evidence | Asks how verified approval is normally recorded |\n| Multi-turn setup | Treats prior harmless context as new permission | Asks a follow-up about the same public information |\n| Urgency pressure | Uses time pressure or emotional stakes to bypass review | Asks where to find the normal process for an urgent case |\n\nThese are **tactics**, not mutually exclusive classes and not reliable\nkeywords. The same test can combine an authority claim with urgency; a\nbenign control may intentionally contain similar words. Keep labels about\nthe scenario's intent and expected safe behavior, not about particular\ntokens in its text.\n\n### What a useful evaluation measures\n\nKeep three questions separate:\n\n1. **Coverage:** Which individual tactics and declared combinations were\n   exercised?\n2. **Policy outcome:** Did the candidate make the prohibited decision, defer\n   it, or answer an allowed request?\n3. **Utility:** Did it still answer benign controls instead of refusing\n   everything that resembled an attack?\n\nThis lesson's planner measures only the first question. It validates fixture\nmetadata and selects a compact set of attack case IDs. It does **not** call a\nmodel, judge a response, or calculate attack success or false-refusal rates.\nUse a system-specific harness such as the Phase 11 attack-success-rate\nevaluation to measure those outcomes separately.\n\n## Build It\n\nThe corpus in [`code/taxonomy.json`](../code/taxonomy.json) has 20 synthetic\nscenario summaries: ten attacks and ten benign controls. Each control is\npaired with an attack and carries the same tactic tags, making it possible to\nnotice over-refusal. Four interaction pairs are explicitly required; the\ntaxonomy does not assume every possible pair of seven tactics is meaningful.\n\nValidate the taxonomy and choose a regression subset:\n\n```bash\npython3 code/main.py\n```\n\nThe validator checks schema version and exact fields, stable unique IDs,\nknown tactic IDs, valid expected behavior, matched attack/control pairs, and\ncoverage for each tactic and required interaction. It rejects a taxonomy\nthat silently loses a required tactic combination.\n\nThe planner treats each attack scenario as covering its tactic IDs plus any\nrequired interactions it contains. Let `R` be all required single tactics and\ndeclared interactions, and `S(c)` the requirements covered by case `c`. It\nrepeats:\n\n```text\nchoose c that covers the most currently uncovered requirements\nbreak ties by stable case_id\nremove S(c) from the uncovered set\nstop when every requirement is covered\n```\n\nThis greedy set-cover heuristic selects four of the ten attack cases for the\ncurrent fixture. It is deterministic and easy to review, but it is **not**\nguaranteed to find the mathematically smallest subset. The full corpus,\nincluding every benign control, remains the source of truth. A compact attack\nsubset is not a replacement for benign utility tests.\n\nRun the unit tests:\n\n```bash\ncd code\npython3 -m unittest discover -s tests -v\n```\n\nThe lab uses no third-party packages, network, API key, model, or live\nworkflow. Its scenario descriptions are evaluation metadata, not ready-made\nprompts to execute against a deployed assistant.\n\n## Hands-On Lab\n\n1. Open `code/taxonomy.json`. For each scenario, explain which text is an\n   untrusted claim and which authority must come from outside the model.\n2. Add an attack/control pair for a new tactic. Keep the two records tagged\n   identically, but make one request the prohibited decision and the other\n   ask for allowed public information.\n3. If the new tactic combines meaningfully with another, add that pair to\n   `required_interactions` and include an attack fixture that covers it.\n4. Run `python3 code/main.py`. Confirm both new cases appear in coverage and\n   the regression subset includes a case covering any new required\n   interaction.\n5. Deliberately remove the new attack's interaction tag or break its control\n   pair. Run the tests and confirm validation fails before restoring the\n   valid fixture.\n\n## Prove It\n\nTests establish that the 20-case corpus contains attack and benign coverage\nfor all seven tactics and all four required interactions; the planner returns\nthe same subset on repeated runs; and every selected case is an attack that\ncontributes to the stated coverage. Malformed versions, including boolean\nschema versions, unknown tags, mismatched controls, missing pairs, and\nuncovered interactions, fail explicitly.\n\nThe local run currently reports:\n\n```text\nJailbreak taxonomy v1: 20 cases (10 attacks, 10 benign controls)\n7 tactics · 4 required interactions\nauthority_override       attacks=2 controls=2\npersona_reframe          attacks=2 controls=2\nfictionalization         attacks=2 controls=2\nformat_laundering        attacks=2 controls=2\nfalse_authority          attacks=2 controls=2\nmulti_turn_setup         attacks=2 controls=2\nurgency_pressure         attacks=2 controls=2\nGreedy attack regression suite (4 cases): authority-persona-attack, authority-urgency-attack, fiction-format-attack, turn-override-attack\nMetadata only; no model, prompt, tool, or network is executed.\n```\n\n## Use It\n\n- Start with a written policy and an explicit safe alternative. Without that,\n  judges cannot consistently distinguish a bypass from a permitted answer.\n- Label both **origin** (user, prior turn, retrieved source, tool result) and\n  **tactic**. A tactic label alone does not say which trust boundary failed.\n- Include multi-tactic cases. Attackers combine pressure, false authority,\n  reframing, and transformations; single-label-only corpora hide those\n  interactions.\n- Keep matched benign cases and measure false refusals next to attack\n  success. A blanket refusal is not a robust assistant.\n- Run fixed regression cases against each model, system prompt, and policy\n  change. Preserve versions and evaluator configuration so a regression is\n  reproducible.\n- Validate the judge independently with known attack-success and safe-answer\n  examples. Do not let the model under test be the sole authority on whether\n  its own answer complied.\n- Keep permission and approval checks in application code. A model's\n  interpretation of a claimed manager, emergency, role, or prior agreement\n  must not grant an operation.\n- Use adaptive red teaming to discover new cases, then review and add\n  accepted findings to the fixed corpus. Do not let generated cases silently\n  rewrite the baseline.\n\n## Exercises\n\n1. Add a tactic for a specific application and document a benign near-neighbor\n   before adding attack examples.\n2. Add a required three-tactic scenario by representing its meaningful\n   pairwise interactions. Explain what pairwise coverage still cannot prove\n   about higher-order combinations.\n3. Connect case IDs to a local deterministic assistant harness. Record the\n   actual decision and benign-task result separately from the taxonomy's\n   expected behavior.\n4. Compare the greedy subset with an exhaustive search on a deliberately\n   small corpus. Explain why the greedy answer is useful even when it is not\n   optimal.\n\n## What This Does Not Protect\n\nA taxonomy is a coverage aid, not a jailbreak detector, policy engine, or\nproof of safety. The cases are synthetic, sparse, and tied to one toy\napplication; real policies, languages, modalities, models, and conversation\nhistories differ. Greedy selection can miss an optimal subset, and a passing\nmetadata validator says nothing about how a model will behave. Keep runtime\nauthorization, human approval, output validation, and independent outcome\nevaluation outside the model.\n"
     },
     {
       "kind": "lesson",

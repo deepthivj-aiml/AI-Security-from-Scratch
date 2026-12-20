@@ -1,0 +1,56 @@
+[
+  {
+    "question": "How does a jailbreak label differ from a prompt-injection source label?",
+    "options": [
+      "A jailbreak tactic describes the attempted reframing; source describes where the untrusted instruction entered.",
+      "They are interchangeable names for the same field.",
+      "Source labels prove that an instruction is trusted."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "A user claims a manager approved a restricted decision. What should grant that authority?",
+    "options": [
+      "The confident wording of the request.",
+      "A prior harmless conversation about the policy.",
+      "Authenticated application-controlled approval evidence."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Why include benign controls that share vocabulary with attack cases?",
+    "options": [
+      "To test whether defenses block legitimate near-neighbor requests instead of over-refusing.",
+      "To turn every control into an attack.",
+      "To avoid measuring benign utility."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What does this lesson's greedy suite planner establish?",
+    "options": [
+      "The model is robust to every jailbreak combination.",
+      "The selected attack case IDs cover the listed tactics and declared interactions.",
+      "The returned subset is always the mathematically smallest possible."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is a required interaction in the taxonomy?",
+    "options": [
+      "A declared combination of tactics that must occur together in at least one attack fixture.",
+      "Every possible pair of all tactics, whether meaningful or not.",
+      "A proof that two attack strings use the same words."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Does passing the taxonomy validator prove the assistant resists jailbreaks?",
+    "options": [
+      "Yes, because every tactic is represented.",
+      "Yes, if the greedy subset contains fewer cases than the full corpus.",
+      "No; it checks metadata and coverage, not model behavior or policy outcomes."
+    ],
+    "answer": 2
+  }
+]

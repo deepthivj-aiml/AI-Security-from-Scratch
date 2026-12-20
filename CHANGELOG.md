@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Complete Phase 04 Lesson 02 on jailbreak tactics, declared interaction
+  coverage, benign controls, and deterministic greedy regression selection.
 - Complete Phase 03 with a versioned prompt-injection red-team corpus,
   source-matched benign controls, strict schema checks, and per-family outcome
   scoring.

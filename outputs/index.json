@@ -1,5 +1,5 @@
 {
-  "count": 42,
+  "count": 43,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -182,6 +182,13 @@
       "phase": "04",
       "lesson": "01-output-encoding-across-sinks",
       "path": "phases/04-jailbreaks-and-output-safety/01-output-encoding-across-sinks/outputs/skill-output-sink-review.md"
+    },
+    {
+      "name": "skill-jailbreak-taxonomy-review",
+      "title": "Jailbreak Taxonomy Review",
+      "phase": "04",
+      "lesson": "02-jailbreak-taxonomy-and-policy-bypass-patterns",
+      "path": "phases/04-jailbreaks-and-output-safety/02-jailbreak-taxonomy-and-policy-bypass-patterns/outputs/skill-jailbreak-taxonomy-review.md"
     },
     {
       "name": "skill-rag-access-control",
