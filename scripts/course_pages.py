@@ -259,7 +259,7 @@ def home():
       <a href="/catalog#phase-01"><strong>AI engineering foundations</strong><span>Build the AI you will attack: tokens to agent loop.</span></a>
       <a href="/catalog#phase-05"><strong>Secure LLM apps</strong><span>Start with document access control for retrieval.</span></a>
       <a href="/catalog#phase-06"><strong>Secure agents and tools</strong><span>Put an authorization gate in front of tool calls.</span></a>
-      <a href="/catalog#phase-02"><strong>Secure the model supply chain</strong><span>Start by verifying model artifact integrity.</span></a>
+      <a href="/catalog#phase-10"><strong>Secure the model supply chain</strong><span>Start by verifying model artifact integrity.</span></a>
     </div>
   </section>
 </main>""")

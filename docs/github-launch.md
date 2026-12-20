@@ -1,8 +1,8 @@
 # GitHub repository setup
 
-The repository is prepared for the `kababstorylko/AI-security-from-scratch`
-destination. This workspace has no Git remote, so these account-level steps
-must be completed after the public repository is created.
+The repository is published at
+[`sarvinsusa/AI-Security-from-Scratch`](https://github.com/sarvinsusa/AI-Security-from-Scratch).
+Complete these account-level steps in the repository settings.
 
 ## Repository profile
 
@@ -13,13 +13,10 @@ must be completed after the public repository is created.
 - **Pages:** when ready to launch, enable **Settings → Pages → Build and deployment → GitHub Actions**. After `.github/workflows/pages.yml` deploys successfully, verify the site URL shown in **Settings → Pages** and add it to the README.
 
 The issue forms and PR template are in `.github/`. After the repository exists,
-create these 12 good-first-issue tickets and label each `good first issue`.
-These are drafts only; this checkout cannot open issues until it has a remote:
+create these good-first-issue tickets and label each `good first issue`:
 
 | Draft title | First acceptance check |
 |---|---|
-| Phase 03: add an indirect-injection document lab | Mark retrieved instructions as untrusted and test that tool authorization remains external. |
-| Phase 03: compare delimiter escaping strategies | Show that a hostile chunk cannot close its own data boundary. |
 | Phase 03: separate model planning from tool capabilities | Deny a proposal when its server-side capability is absent. |
 | Phase 03: add a prompt-injection red-team corpus | Include attack families and benign controls with reproducible labels. |
 | Phase 05: add poisoned-document canaries | Detect a synthetic canary at ingestion and retrieval without exposing it in answers. |

@@ -23,7 +23,7 @@ Suggest commands as `learn` / `course-guide` (Codex), `/learn` /
 ## Content
 
 Prefer local files (a `phases/` folder here or above). Otherwise fetch from
-`https://raw.githubusercontent.com/kababstorylko/AI-security-from-scratch/main/`.
+`https://raw.githubusercontent.com/sarvinsusa/AI-Security-from-Scratch/main/`.
 Each lesson folder has `docs/en.md`, `code/main.py`, `code/tests/test_main.py`,
 `quiz.json`, and `outputs/skill-*.md`.
 

@@ -45,7 +45,7 @@ site/, scripts/            # generated index, local course server, checks
 ## Tutor skills
 
 ```bash
-npx skills add kababstorylko/AI-security-from-scratch
+npx skills add sarvinsusa/AI-Security-from-Scratch
 ```
 
 Then `find-your-level` → `start-learning` → `learn` (prefix `/` in Claude Code).

@@ -26,7 +26,7 @@ unknown. Never present a slash command as universal.
 
 1. **Locate the course.** If a `phases/` folder exists here or above, use local
    files. Otherwise read `ROADMAP.md` and `curriculum.json` from
-   `https://raw.githubusercontent.com/kababstorylko/AI-security-from-scratch/main/`.
+   `https://raw.githubusercontent.com/sarvinsusa/AI-Security-from-Scratch/main/`.
 2. **Interview** (one question at a time, lettered options):
    - Goal: a) secure LLM apps I build · b) red team AI systems · c) ML/data
      security · d) detection and incident response · e) all of it

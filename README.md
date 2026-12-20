@@ -1,6 +1,6 @@
 # AI Security from Scratch
 
-[![CI](https://github.com/kababstorylko/AI-security-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/kababstorylko/AI-security-from-scratch/actions/workflows/ci.yml)
+[![CI](https://github.com/sarvinsusa/AI-Security-from-Scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/sarvinsusa/AI-Security-from-Scratch/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![No API keys](https://img.shields.io/badge/API%20keys-none-brightgreen)

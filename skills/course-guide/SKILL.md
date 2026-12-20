@@ -21,7 +21,7 @@ You map a learner's question to lessons in **AI Security from Scratch**.
 - Local site search, if running: `http://127.0.0.1:8765/.well-known/search?q=<topic>`.
 
 Read local files when the repo is cloned; otherwise fetch them from
-`https://raw.githubusercontent.com/kababstorylko/AI-security-from-scratch/main/`.
+`https://raw.githubusercontent.com/sarvinsusa/AI-Security-from-Scratch/main/`.
 
 ## Routing
 

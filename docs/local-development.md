@@ -7,7 +7,7 @@ need the separate site packages.
 ## Clone and verify
 
 ```bash
-git clone https://github.com/kababstorylko/AI-security-from-scratch.git
+git clone https://github.com/sarvinsusa/AI-Security-from-Scratch.git
 cd AI-security-from-scratch
 python3 scripts/run_tests.py
 python3 scripts/quick_demo.py
@@ -75,7 +75,7 @@ Install the included skills in Claude Code, Codex, Cursor, or another agent
 that reads `SKILL.md`:
 
 ```bash
-npx skills add kababstorylko/AI-security-from-scratch
+npx skills add sarvinsusa/AI-Security-from-Scratch
 ```
 
 Start with `find-your-level`, `start-learning`, and `learn`; see
