@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What makes an injection indirect?",
+    "options": [
+      "The attacker places instructions in content the agent retrieves",
+      "The model answers in several paragraphs",
+      "The user authenticates with a second factor",
+      "The system applies output encoding"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Why can a tool response still be untrusted?",
+    "options": [
+      "Tool output is always malformed",
+      "Its payload may contain attacker-controlled or third-party text",
+      "Tools cannot return structured data",
+      "It has already passed through the model"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What should determine tools available to a task?",
+    "options": [
+      "Instructions inside the retrieved document",
+      "The model's explanation for its proposal",
+      "Server-side policy bound to the authenticated request",
+      "The order in which chunks were retrieved"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What is the primary purpose of provenance metadata?",
+    "options": [
+      "To show where content came from without making it authoritative",
+      "To prove every sentence is true",
+      "To grant the source access to tools",
+      "To remove the need for retrieval authorization"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Why are delimiters not a security boundary?",
+    "options": [
+      "They increase the number of retrieved chunks",
+      "Models may still misinterpret adversarially crafted content",
+      "They make every tool call invalid",
+      "They replace server-side authorization"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What should a test assert for a blocked injected tool call?",
+    "options": [
+      "Only that the model apologizes",
+      "That no simulated or real side effect occurs",
+      "That all retrieved content is deleted",
+      "That benign requests are also blocked"
+    ],
+    "answer": 1
+  }
+]

@@ -62,7 +62,7 @@ files; it does not run a Python server in production. To preview that export:
 .venv/bin/python scripts/build_static_site.py \
   --output dist \
   --base-path /ai-security-from-scratch \
-  --site-origin https://kababstorylko.github.io
+  --site-origin https://example.invalid
 ```
 
 Serve `dist/` from a local static HTTP server at the matching base path to test

@@ -1,5 +1,5 @@
 {
-  "count": 37,
+  "count": 38,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -147,6 +147,13 @@
       "phase": "03",
       "lesson": "03-direct-injection-across-turns",
       "path": "phases/03-prompt-injection/03-direct-injection-across-turns/outputs/skill-direct-injection-review.md"
+    },
+    {
+      "name": "skill-indirect-injection-review",
+      "title": "Reviewing Indirect Injection Boundaries",
+      "phase": "03",
+      "lesson": "04-indirect-injection-through-documents-and-tool-results",
+      "path": "phases/03-prompt-injection/04-indirect-injection-through-documents-and-tool-results/outputs/skill-indirect-injection-review.md"
     },
     {
       "name": "skill-output-sink-review",

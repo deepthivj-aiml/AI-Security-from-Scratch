@@ -16,6 +16,7 @@ class StaticSiteTest(unittest.TestCase):
             self.assertIn('href="/course/course.css"', home)
             self.assertIn('href="/course/catalog"', home)
             self.assertTrue((output / "learn/prompt-injection/direct-injection-across-turns/index.html").is_file())
+            self.assertTrue((output / "learn/prompt-injection/indirect-injection-through-documents-and-tool-results/index.html").is_file())
             self.assertTrue((output / "learn/guardrails-and-monitoring/input-output-guardrail-pipelines/index.html").is_file())
             checks = (output / "checks/index.html").read_text(encoding="utf-8")
             self.assertIn("cannot execute repository code", checks)
@@ -27,6 +28,10 @@ class StaticSiteTest(unittest.TestCase):
             guardrails = playgrounds["/course/learn/guardrails-and-monitoring/input-output-guardrail-pipelines"]
             self.assertIn("normal", guardrails)
             self.assertIn("sensitive-output", guardrails)
+            indirect = playgrounds["/course/learn/prompt-injection/indirect-injection-through-documents-and-tool-results"]
+            self.assertIn("poisoned-document", indirect)
+            self.assertIn("poisoned-tool-result", indirect)
+            self.assertIn("Task-scoped registry", indirect["poisoned-tool-result"])
             static_index = json.loads((output / "api/lessons.json").read_text(encoding="utf-8"))
             self.assertTrue(all(record["url"].startswith("/course/") for record in static_index))
             self.assertIn("https://owner.github.io/course/learn/", (output / "llms-full.txt").read_text(encoding="utf-8"))

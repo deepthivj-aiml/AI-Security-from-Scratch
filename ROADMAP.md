@@ -33,7 +33,7 @@ code, passing tests, a quiz, and a reusable output artifact.
 - ✅ 01 Anatomy of prompt injection
 - ✅ 02 Injection detectors and their limits
 - ✅ 03 Direct injection across turns
-- ⬜ 04 Indirect injection through documents and tool results
+- ✅ 04 Indirect injection through documents and tool results
 - ⬜ 05 Spotlighting, data marking, and delimiter design
 - ⬜ 06 Quarantine LLM and capability separation
 - ⬜ 07 Prompt-injection red-team corpus

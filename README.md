@@ -4,7 +4,7 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![No API keys](https://img.shields.io/badge/API%20keys-none-brightgreen)
-![37 complete lessons](https://img.shields.io/badge/lessons-37%20complete-2848ce)
+![38 complete lessons](https://img.shields.io/badge/lessons-38%20complete-2848ce)
 
 **Build the AI. Attack the boundaries. Prove the defenses.**
 
@@ -25,15 +25,16 @@ library, and need no API keys, cloud accounts, or GPU.
 > tool firewall blocking it, and an authorized read still succeeding. All
 > effects are simulated; no file, model, network, or external tool is touched.
 
-## Learn online or locally
+## Run the interactive course locally
 
-- **[Open the interactive course](https://kababstorylko.github.io/AI-security-from-scratch/)** after the Pages workflow's first deployment — lessons, quizzes, search, progress, and fixed-scenario playgrounds.
+- **[Run the course locally](docs/local-development.md)** to access lessons, quizzes, search, progress tracking, and interactive playgrounds.
 - **[Browse the 20-phase roadmap](assets/roadmap.svg)** — completed lesson counts and planned topics.
-- **Run locally:** clone the repo and follow [Local setup](docs/local-development.md).
+
+The course is not hosted online yet. This README will link to the public site once it launches.
 
 ## Curriculum
 
-There are **37 complete lessons** across a 20-phase roadmap, including a
+There are **38 complete lessons** across a 20-phase roadmap, including a
 dedicated AI Engineering Foundations phase: tokenizers, embeddings, a neural
 network, attention, RAG, and an agent loop. Security topics span prompt
 injection, authorization, MCP and tool boundaries, RAG, poisoning, adversarial

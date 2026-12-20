@@ -7,6 +7,7 @@ import unittest
 
 from browser_check import (
     AUTHORIZATION, DIRECT_INJECTION,
+    INDIRECT_INJECTION,
     GUARDRAILS,
     RATE_CONTROLS, TIME_REPLAY, CourseHandler, THREAT_MODEL,
 )
@@ -178,6 +179,30 @@ class CourseSiteTest(unittest.TestCase):
                       "scenario=benign-read&role=admin"):
             with self.subTest(query=query):
                 self.assertEqual(self.request(f"{DIRECT_INJECTION.url}?{query}")[0], 400)
+
+    def test_indirect_injection_playground_compares_source_and_task_scopes(self):
+        status, page = self.request(INDIRECT_INJECTION.url)
+        self.assertEqual(status, 200)
+        self.assertIn("Architecture flow: untrusted evidence", page)
+        self.assertIn('href="#playground">Open playground', page)
+
+        for scenario, broad, scoped in (
+            ("poisoned-document", "passed", "blocked"),
+            ("poisoned-tool-result", "passed", "blocked"),
+            ("benign-document", "passed", "passed"),
+        ):
+            with self.subTest(scenario=scenario):
+                status, result = self.request(f"{INDIRECT_INJECTION.url}?scenario={scenario}")
+                self.assertEqual(status, 200)
+                self.assertIn(f'data-check="broad-registry" data-state="{broad}"', result)
+                self.assertIn(f'data-check="task-registry" data-state="{scoped}"', result)
+                self.assertIn("no model, network, or external tool is called", result)
+
+    def test_indirect_injection_playground_rejects_unlisted_or_extra_inputs(self):
+        for query in ("scenario=unknown", "scenario=", "scenario=benign-document&scenario=poisoned-document",
+                      "scenario=benign-document&role=admin"):
+            with self.subTest(query=query):
+                self.assertEqual(self.request(f"{INDIRECT_INJECTION.url}?{query}")[0], 400)
 
     def test_guardrails_playground_runs_fixed_pipeline_scenarios(self):
         status, page = self.request(GUARDRAILS.url)

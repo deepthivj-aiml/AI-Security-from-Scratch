@@ -1037,6 +1037,41 @@
       ]
     },
     {
+      "path": "phases/03-prompt-injection/04-indirect-injection-through-documents-and-tool-results",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/03-prompt-injection/03-direct-injection-across-turns",
+        "phases/01-ai-engineering-foundations/05-rag-pipeline-from-scratch",
+        "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+      ],
+      "tags": [
+        "prompt-injection",
+        "indirect-injection",
+        "retrieval",
+        "tool-results",
+        "provenance",
+        "least-privilege",
+        "capability-separation"
+      ],
+      "objectives": [
+        "Explain how retrieved documents and tool results carry indirect prompt injection",
+        "Preserve source provenance without treating retrieved text as authority",
+        "Compare broad and task-scoped tool registries at the execution boundary",
+        "Test that malicious retrieved content cannot expand the task's capabilities"
+      ],
+      "exercises": [
+        "Preserve source IDs through a multi-chunk retrieval and summary",
+        "Compare delimiters and data marking without treating either as authorization",
+        "Bind a messaging task to a server-approved recipient and reject document changes",
+        "Prove tenant authorization excludes a poisoned document before model context",
+        "Measure unsafe actions and benign task completion across retrieval channels"
+      ]
+    },
+    {
       "path": "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines",
       "type": "Build",
       "timeMinutes": 75,

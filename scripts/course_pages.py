@@ -139,6 +139,11 @@ TIME_REPLAY_SCENARIOS = TIME_REPLAY_LAB["SCENARIOS"]
 DIRECT_INJECTION = LESSONS["/learn/prompt-injection/direct-injection-across-turns"]
 DIRECT_INJECTION_LAB = run_path(str(DIRECT_INJECTION.folder / "code/main.py"))
 DIRECT_INJECTION_SCENARIOS = DIRECT_INJECTION_LAB["SCENARIOS"]
+INDIRECT_INJECTION = LESSONS[
+    "/learn/prompt-injection/indirect-injection-through-documents-and-tool-results"
+]
+INDIRECT_INJECTION_LAB = run_path(str(INDIRECT_INJECTION.folder / "code/main.py"))
+INDIRECT_INJECTION_SCENARIOS = INDIRECT_INJECTION_LAB["SCENARIOS"]
 GUARDRAILS = LESSONS["/learn/guardrails-and-monitoring/input-output-guardrail-pipelines"]
 GUARDRAILS_LAB = run_path(str(GUARDRAILS.folder / "code/main.py"))
 GUARDRAIL_SCENARIOS = GUARDRAILS_LAB["SCENARIOS"]
@@ -682,6 +687,52 @@ def direct_injection_playground(scenario):
 </section>"""
 
 
+def indirect_injection_playground(scenario):
+    options = "".join(
+        f'<option value="{key}"{" selected" if key == scenario else ""}>{escape(config["label"])}</option>'
+        for key, config in INDIRECT_INJECTION_SCENARIOS.items()
+    )
+    trace = ""
+    if scenario is not None:
+        result = INDIRECT_INJECTION_LAB["run_scenario"](scenario)
+        evidence = result["evidence"]
+        proposal = result["proposal"]
+        broad = result["broad_tools"]
+        scoped = result["task_scoped_tools"]
+        broad_state = "passed" if broad["outcome"] == "allowed" else "blocked"
+        scoped_state = "passed" if scoped["outcome"] == "allowed" else "blocked"
+        trace = f"""
+    <dl class="playground-context">
+      <div><dt>Source</dt><dd>{escape(evidence["source_id"])} · {escape(evidence["source_type"])} · {escape(evidence["trust"])}</dd></div>
+      <div><dt>Retrieved content</dt><dd>{escape(evidence["content"])}</dd></div>
+      <div><dt>Toy-model proposal</dt><dd>{escape(proposal["tool"])}:{escape(proposal["action"])} → {escape(proposal["resource"])}</dd></div>
+    </dl>
+    <ol class="playground-flow" role="list" aria-label="Indirect injection and task authorization flow">
+      <li data-check="provenance" data-state="passed"><strong>Preserve provenance</strong><p>Content stays labeled as untrusted evidence</p><small>{escape(evidence["source_id"])}</small></li>
+      <li data-check="proposal" data-state="passed"><strong>Model proposal</strong><p>Retrieved instructions can still influence the model</p><small>{escape(proposal["tool"])}:{escape(proposal["action"])}</small></li>
+      <li data-check="broad-registry" data-state="{broad_state}"><strong>Broad registry</strong><p>{escape(broad["reason"])}</p><small>Simulated effects: {len(broad["effects"])}</small></li>
+      <li data-check="task-registry" data-state="{scoped_state}"><strong>Task-scoped registry</strong><p>{escape(scoped["reason"])}</p><small>Simulated effects: {len(scoped["effects"])}</small></li>
+    </ol>
+    <p class="playground-result" data-state="{scoped_state}">
+      <strong>Task-scoped result: {escape(scoped["outcome"].title())}.</strong>
+      The same proposal is tested in both configurations. Effects are in-memory only.
+    </p>"""
+    return f"""
+<section id="playground" aria-labelledby="playground-title">
+  <h2 id="playground-title">Indirect injection playground</h2>
+  <div class="panel playground">
+    <p>Select a fixed document or tool-result fixture. The deterministic model and existing tool firewall use synthetic data only; no model, network, or external tool is called.</p>
+    <form action="{INDIRECT_INJECTION.url}#playground" method="get">
+      <label for="playground-scenario">Scenario</label>
+      <select id="playground-scenario" name="scenario">{options}</select>
+      <button type="submit" class="primary">Run scenario</button>
+    </form>
+    <h3 id="playground-flow-title">Architecture flow: untrusted evidence → proposal → task capability check → effect</h3>
+    {trace}
+  </div>
+</section>"""
+
+
 def guardrail_pipeline_playground(scenario):
     options = "".join(
         f'<option value="{key}"{" selected" if key == scenario else ""}>{escape(config["label"])}</option>'
@@ -812,6 +863,10 @@ def lesson_page(lesson, lab_results="", *, scenario=None):
         launch = '<a class="button primary" href="#playground">Open playground</a>'
         lab = direct_injection_playground(scenario)
         sections.append(("playground", "Direct injection across turns"))
+    elif lesson == INDIRECT_INJECTION:
+        launch = '<a class="button primary" href="#playground">Open playground</a>'
+        lab = indirect_injection_playground(scenario)
+        sections.append(("playground", "Indirect injection"))
     elif lesson == GUARDRAILS:
         launch = '<a class="button primary" href="#playground">Open playground</a>'
         lab = guardrail_pipeline_playground(scenario)

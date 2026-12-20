@@ -10,7 +10,7 @@ must be completed after the public repository is created.
 - **Topics:** `ai-security`, `llm-security`, `prompt-injection`, `red-teaming`, `mcp`, `agentic-ai`, `owasp-llm`, `mitre-atlas`, `ai-red-teaming`, `course`.
 - **Social preview:** upload [`assets/social-preview.png`](../assets/social-preview.png) under **Settings → General → Social preview**. Recommended image dimensions: 1280 × 640.
 - **Discussions:** enable under **Settings → General → Features → Discussions**. Suggested categories: Announcements, Q&A, and Show and tell.
-- **Pages:** enable **Settings → Pages → Build and deployment → GitHub Actions**. The workflow at `.github/workflows/pages.yml` publishes the static site to `https://kababstorylko.github.io/AI-security-from-scratch/`.
+- **Pages:** when ready to launch, enable **Settings → Pages → Build and deployment → GitHub Actions**. After `.github/workflows/pages.yml` deploys successfully, verify the site URL shown in **Settings → Pages** and add it to the README.
 
 The issue forms and PR template are in `.github/`. After the repository exists,
 create these 12 good-first-issue tickets and label each `good first issue`.
@@ -44,7 +44,7 @@ sharing it.
 Use only after the repository and course site are public:
 
 - **Show HN:** `Show HN: AI Security from Scratch — offline, hands-on Python labs`
-- **Short social post:** “I built a free, local-first AI security course: build the AI foundations, attack toy systems, and test the defenses. 36 runnable lessons, no API keys or cloud account. Start with `python3 scripts/quick_demo.py`; course: https://kababstorylko.github.io/AI-security-from-scratch/”
+- **Short social post:** “I built a free, local-first AI security course: build the AI foundations, test defenses in toy systems, and run Python labs without API keys or a cloud account. Start with `python3 scripts/quick_demo.py`; course: [verified Pages URL]”
 - **Reddit:** Share a short technical demo and disclose that it is your project. Check each community's self-promotion rules first; do not cross-post where prohibited.
 - **Awesome lists:** Submit a small PR to relevant AI-security lists with the course description, license, and public repository link.
 

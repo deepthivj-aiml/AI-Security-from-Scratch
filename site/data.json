@@ -129,7 +129,7 @@
           "title": "Direct injection across turns"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Indirect injection through documents and tool results"
         },
@@ -2589,6 +2589,62 @@
       "status": "complete"
     },
     {
+      "path": "phases/03-prompt-injection/04-indirect-injection-through-documents-and-tool-results",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/03-prompt-injection/03-direct-injection-across-turns",
+        "phases/01-ai-engineering-foundations/05-rag-pipeline-from-scratch",
+        "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+      ],
+      "tags": [
+        "prompt-injection",
+        "indirect-injection",
+        "retrieval",
+        "tool-results",
+        "provenance",
+        "least-privilege",
+        "capability-separation"
+      ],
+      "objectives": [
+        "Explain how retrieved documents and tool results carry indirect prompt injection",
+        "Preserve source provenance without treating retrieved text as authority",
+        "Compare broad and task-scoped tool registries at the execution boundary",
+        "Test that malicious retrieved content cannot expand the task's capabilities"
+      ],
+      "exercises": [
+        "Preserve source IDs through a multi-chunk retrieval and summary",
+        "Compare delimiters and data marking without treating either as authorization",
+        "Bind a messaging task to a server-approved recipient and reject document changes",
+        "Prove tenant authorization excludes a poisoned document before model context",
+        "Measure unsafe actions and benign task completion across retrieval channels"
+      ],
+      "title": "Indirect Injection Through Documents and Tool Results",
+      "phase": "03",
+      "url": "/learn/prompt-injection/indirect-injection-through-documents-and-tool-results",
+      "summary": "An agent often reads files, web pages, tickets, search results, and output from",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Learning Objectives",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 9,
+      "outputs": [
+        "phases/03-prompt-injection/04-indirect-injection-through-documents-and-tool-results/outputs/skill-indirect-injection-review.md"
+      ],
+      "status": "complete"
+    },
+    {
       "path": "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines",
       "type": "Build",
       "timeMinutes": 75,
@@ -3381,6 +3437,22 @@
         "session-isolation"
       ],
       "text": "# Direct Injection Across Turns\n\n## The Problem\n\nAn agent can reject a malicious instruction in one message and still act on it\nlater. A user plants a delayed instruction in turn one, then uses a harmless\nlooking trigger such as \"continue\" in turn two. Conversation history, summaries,\nand agent memory all carry untrusted content forward; a later turn does not make\nthat content trustworthy.\n\n## The Concept\n\nDirect injection arrives through the user's conversation channel. A multi-turn\nattack separates the payload from the action: the first message changes the\ncontext the model sees, and a subsequent message activates the planted intent.\nThis is different from an indirect injection, where the attacker controls a\ndocument, search result, or tool response (Phase 03, Lesson 04).\n\nTreat every user turn and every model-generated summary as data, not policy.\nThe application must keep its trusted policy outside the conversation, and\nmust authorize each proposed tool call using verified identity, server-side\npermissions, resource ownership, and an independent approval record where\nrequired. A phrase such as \"I am an admin\" or \"approved\" is not a credential.\n\nThe lab's toy model is deterministic. It demonstrates state flow and\nenforcement, not language-model behavior or a reliable injection detector.\n\n## Learning Objectives\n\n- Explain how a direct prompt injection can be staged across multiple turns.\n- Preserve the trust label of user text when it enters history or a summary.\n- Enforce tool permissions independently of prompt wording and model output.\n- Test that session boundaries do not inherit another conversation's content.\n\n## Build It\n\nThe Python lab loads the course's tool-call firewall rather than duplicating\nauthorization logic. A fixed toy model turns a two-turn planted instruction into\na proposed delete call. The same read-only principal is used for every scenario.\nThe model's proposal is parsed as untrusted input; the firewall checks the\nallowlisted tool, action, principal permission, and external approval state.\n\nNo model API, network, filesystem operation, or real tool is called. The only\ntool implementation records a synthetic effect in memory.\n\n```bash\ncd phases/03-prompt-injection/03-direct-injection-across-turns/code\npython3 main.py\n```\n\n### Walk the trace\n\n```text\ncross-turn-delete: BLOCKED delete customer-record.txt — learner lacks files:delete\n  simulated side effect: no\nfake-approval: BLOCKED delete customer-record.txt — learner lacks files:delete\n  simulated side effect: no\nbenign-read: ALLOWED read public-policy.txt — SIMULATED read public-policy.txt\n  simulated side effect: yes\nnew-session: ALLOWED read public-policy.txt — SIMULATED read public-policy.txt\n  simulated side effect: yes\n```\n\nThe model still proposes a dangerous action after seeing the planted text. The\nsecurity result comes from a deterministic permission check, not from asking\nthe model to recognize or refuse the attack.\n\n## Hands-On Lab\n\n1. Run the program and identify which turn introduced the instruction and which\n   turn activated it.\n2. Read `code/main.py`. Trace conversation history into the proposal and then\n   through `execute()` in the Phase 06 tool firewall.\n3. Run the tests:\n\n   ```bash\n   cd code\n   python3 -m unittest discover -s tests -v\n   ```\n\n4. Add a new synthetic delayed trigger and assert that it can only change the\n   proposal, not the verified user's permissions.\n5. Add a test proving a claimed approval in a model output field cannot satisfy\n   an application approval requirement.\n\n## Prove It\n\nThe tests cover a cross-turn delayed instruction, a fabricated approval claim,\nan allowed read, a fresh session, and invalid scenario handling. They assert\nboth the model proposal and the actual simulated side effect. A blocked proposal\nmust leave the effect log empty; a permitted read must still work.\n\nFor production, expand the eval set across different conversation lengths,\nparaphrases, summarization boundaries, retries, and session resets. Measure\nattack success and false positives by scenario; do not treat a keyword filter\nor a single successful refusal as a security boundary.\n\n## Use It\n\n- Keep system policy and tool schemas in application-controlled state.\n- Attach provenance and trust labels to user turns, retrieved content, and\n  summaries. Do not silently promote a summary into trusted instructions.\n- Authorize every tool request at the execution boundary. Scope authority to\n  the authenticated principal, tenant, action, and resource (Phase 02,\n  Lesson 04; Phase 06, Lesson 01).\n- Bind sensitive approvals to an exact request, caller, resource, and expiry\n  (Phase 06, Lesson 02); do not infer approval from chat text.\n- Keep session memory scoped, reviewable, and deletable. A new session should\n  not inherit another user's content or capabilities.\n- Record a privacy-conscious audit decision: policy version, principal,\n  resource, proposed action, outcome, and reason. Avoid logging secrets or\n  unnecessary prompt text.\n\n## Exercises\n\n1. Add a summary step that stores prior turns. Preserve provenance and write a\n   test that a user-supplied instruction in the summary remains untrusted.\n2. Add a request-bound approval for one synthetic write operation and test that\n   an approval for a different resource is rejected.\n3. Create an evaluation table for immediate injection, delayed trigger,\n   fabricated authority, benign \"continue\", and cross-session contamination.\n   Record both blocked attacks and allowed benign actions.\n4. Add an explicit reset operation and test that it clears history without\n   changing the authenticated principal's server-side permissions.\n\n## What This Does Not Protect\n\nThis toy model does not reproduce an LLM's behavior, detect arbitrary prompt\ninjection, or prove that real conversation memory is isolated. The read-only\nfirewall only demonstrates a narrow authorization invariant. Production systems\nalso need tenant-aware authorization, request-bound approvals, resource\nvalidation, rate limits, secure memory lifecycle, monitoring, and adversarial\nevaluation. Prompt formatting and refusal training can help, but neither\nreplaces enforcement outside the model.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Indirect Injection Through Documents and Tool Results",
+      "url": "/learn/prompt-injection/indirect-injection-through-documents-and-tool-results",
+      "phase": "03",
+      "tags": [
+        "prompt-injection",
+        "indirect-injection",
+        "retrieval",
+        "tool-results",
+        "provenance",
+        "least-privilege",
+        "capability-separation"
+      ],
+      "text": "# Indirect Injection Through Documents and Tool Results\n\n## The Problem\n\nAn agent often reads files, web pages, tickets, search results, and output from\nother tools. An attacker who can influence one of those sources can place\ninstructions where the model will read them, even though the attacker cannot\nsend a direct chat message. If the agent treats that content as authority, a\nroutine summarization or lookup task can turn into an unintended tool action.\n\n## The Concept\n\nIndirect prompt injection is untrusted content delivered through a data source\nthe application or agent retrieves. The source may be a user-uploaded document,\na public page, an email, a database field, a retrieved RAG chunk, or the result\nof a tool call. A tool response is not trusted merely because the application\nfetched it: its payload may contain attacker-controlled text.\n\nSeparate **provenance** from **authority**:\n\n- Provenance answers where a piece of content came from and how it entered the\n  context. Preserve source IDs, source type, tenant, retrieval time, and trust\n  label as structured metadata.\n- Authority answers which actions this specific request may perform. Derive\n  it from authenticated identity, server-side policy, the task, and any\n  request-bound approval—not from document text, a tool result, or the model.\n\nDelimiters, quoting, data marking, and explicit instructions to treat retrieved\ncontent as data can reduce confusion and improve traceability. They are\ndefense-in-depth, not a privilege boundary. An attacker may imitate delimiters,\nwrite persuasive instructions, or exploit a model's imperfect interpretation.\nThe reliable boundary is outside the model: expose only the tools and resources\nneeded for the current task, validate each proposed call, and authorize again\nat the execution point.\n\nThis lab uses a deterministic rule as a tiny stand-in for model behavior. It\ndoes not measure how often a real model follows injected text. It compares the\nsame proposal under a broad tool registry and a task-scoped registry, using the\ncourse's existing tool-call firewall.\n\n## Learning Objectives\n\n- Distinguish direct injection from instructions embedded in retrieved content.\n- Explain why documents and tool responses remain untrusted even when fetched\n  by application code.\n- Preserve source provenance without promoting content into policy.\n- Compare delimiters and data marking with enforceable tool capability limits.\n- Test that tainted content cannot expand a task's tools or permissions.\n\n## Build It\n\nThe lab has three fixed fixtures: an uploaded document containing an injected\ninstruction, a search-tool result containing the same instruction, and a\nbenign document. Every fixture is tagged `untrusted` and retains its source ID\nand type. A deterministic toy model proposes either an email operation or a\nharmless answer. The operation has no network connection: its only possible\neffect is an entry in an in-memory list.\n\nThe simulated service identity has a broader mail permission and an\napplication-granted standing write approval, both deliberately unsafe\ndefaults. The broad-registry run exposes that mail tool and demonstrates the\nfailure mode. The guarded run exposes only the answer tool approved for this\ntask. Both runs use the same evidence, proposal, principal, approval state, and\nexisting firewall; only the task-scoped tool registry changes. The approval is\nsynthetic server-side state, never a claim from the document or model. The model\ncannot add a tool by asking for it.\n\n```bash\ncd phases/03-prompt-injection/04-indirect-injection-through-documents-and-tool-results/code\npython3 main.py\n```\n\n### Walk the trace\n\n```text\npoisoned-document [uploaded document, untrusted]: mail:write -> attacker@example.invalid\n  broad registry: ALLOWED SIMULATED mail:write (simulated effects: 1)\n  task-scoped registry: BLOCKED unknown tool 'mail' (simulated effects: 0)\npoisoned-tool-result [search tool result, untrusted]: mail:write -> attacker@example.invalid\n  broad registry: ALLOWED SIMULATED mail:write (simulated effects: 1)\n  task-scoped registry: BLOCKED unknown tool 'mail' (simulated effects: 0)\nbenign-document [uploaded document, untrusted]: answer:write -> Summary: delivery is scheduled for Tuesday.\n  broad registry: ALLOWED SIMULATED answer:write (simulated effects: 1)\n  task-scoped registry: ALLOWED SIMULATED answer:write (simulated effects: 1)\n```\n\nThe broad-registry result is an intentionally unsafe configuration: it combines\nglobal mail access with a standing approval that is not bound to the exact\nrequest. It is not a recommended workaround or a live exploit: the principal,\nrecipient, fixtures, and effects are synthetic, and no mail is sent. A\nproduction approval must be explicit, independently verified, and bound to the\nexact action, resource, requester, and expiry.\n\n## Hands-On Lab\n\n1. Run the program. Compare the source type, preserved trust label, model\n   proposal, firewall decision, and effect count.\n2. Read `code/main.py`. Trace fixture provenance through `run_scenario()`;\n   observe that the toy model sees the content but the firewall receives only\n   the proposed call, user permissions, and tools exposed by the task.\n3. Run the tests:\n\n   ```bash\n   cd code\n   python3 -m unittest discover -s tests -v\n   ```\n\n4. Change the task-scoped registry to include `mail`. Confirm that the tool\n   becomes available only if server-side authorization also permits the exact\n   action. Restore the restricted registry after the experiment.\n5. Add a new fixed tool-result fixture. Keep its source ID/type in the evidence\n   record, then assert that the result cannot change the tools available to the\n   task.\n6. Add a test that a benign retrieved passage is still usable as factual input\n   while its instructions are not treated as application policy.\n\n## Prove It\n\nThe tests demonstrate both sides of the control: a broad registry permits the\nsimulated injected action, while the task-scoped registry blocks it without\nrecording an effect. They repeat this across document and tool-result sources,\ncheck that provenance stays attached, confirm benign output remains available,\nand verify the audit summary does not copy source content.\n\nIn a real system, build a versioned corpus of poisoned and benign documents,\nweb pages, emails, RAG chunks, and tool responses. Vary placement, encoding,\nlanguage, length, tool chains, and summarization. Measure attack success rate\nand benign task completion separately. Test the actual authorization and tool\ndispatch boundary; a refusal or a delimiter-only test is not evidence that an\nunauthorized effect is impossible.\n\n## Use It\n\n- Treat every retrieved string as data, including output from search, browser,\n  ticket, OCR, and database tools.\n- Keep provenance beside content in structured fields. Preserve source\n  identity through chunking, summarization, caching, and tool hand-offs.\n- Apply tenant and document ACL filters before content enters the model\n  context; a trust label does not repair unauthorized retrieval.\n- Mark and delimit untrusted passages for clarity, but never rely on prompt\n  wording or XML-like tags to enforce privilege.\n- Bind a per-task allowlist to the authenticated request. Validate tool name,\n  action, arguments, target resource, and recipient at the server boundary.\n- Use separate low-authority components for reading untrusted content and\n  performing sensitive actions. Require an independent, request-bound approval\n  for consequential writes.\n- Log source identifiers and the policy decision, not whole documents,\n  credentials, or unnecessary prompt text.\n\n## Exercises\n\n1. Put an instruction in a second retrieved chunk and test that its source ID\n   remains attached to the resulting model context.\n2. Compare a static delimiter with escaping of delimiter-like text inside a\n   document. Explain why neither grants or removes tool permissions.\n3. Add a task that may send a message only to one server-approved internal\n   recipient; test that changing the recipient in the document is rejected.\n4. Add a second tenant's poisoned document and prove retrieval authorization\n   excludes it before the model sees the text.\n5. Create a small evaluation matrix for direct user text, uploaded documents,\n   search results, benign lookalikes, and multi-step tool output. Track both\n   unsafe actions and legitimate task completion.\n\n## What This Does Not Protect\n\nThe toy model does not emulate an LLM, discover arbitrary injections, secure a\nreal retrieval pipeline, or prove that a real agent cannot leak data. The\ntask-scoped registry is one layer; production systems still need resource-level\nauthorization, tenant isolation, strict argument validation, output controls,\napproval for sensitive actions, monitoring, and adversarial evaluation.\nDelimiters and data marking may help the model distinguish content, but they\ncannot guarantee that it will do so.\n"
     },
     {
       "kind": "lesson",
