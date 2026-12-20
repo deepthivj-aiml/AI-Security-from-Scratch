@@ -88,6 +88,25 @@ if (lesson) {
   });
 }
 
+const challenge = document.querySelector("#challenge-form");
+if (challenge) {
+  const key = "ai-security:challenge:phase03-capability-boundary";
+  const feedback = document.querySelector("#challenge-feedback");
+  const badge = document.querySelector("#challenge-badge");
+  const input = challenge.querySelector("#challenge-flag");
+  if (storage.read(key) === "solved") badge.hidden = false;
+  challenge.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (input.value.trim() !== challenge.dataset.flag) {
+      feedback.textContent = "Not quite. Revisit the lesson's capability boundary and try again.";
+      return;
+    }
+    storage.write(key, "solved");
+    feedback.textContent = "Correct. The model proposes; application policy grants authority.";
+    badge.hidden = false;
+  });
+}
+
 const query = document.querySelector("#catalog-query");
 if (query) {
   const status = document.querySelector("#catalog-status");

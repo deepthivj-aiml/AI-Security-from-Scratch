@@ -1,0 +1,56 @@
+[
+  {
+    "question": "What is the security authority of a model-produced tool call?",
+    "options": [
+      "It is a proposal that must pass application-owned authorization.",
+      "It is authorized if it is valid JSON.",
+      "It is authorized if the model adds an approved field."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Who should choose the callable handler?",
+    "options": [
+      "The model, because it understands the task.",
+      "The application broker using a fixed server-side registry.",
+      "The retrieved document that supplied the tool name."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why use request-scoped capabilities?",
+    "options": [
+      "They reduce the model's token count.",
+      "They let the model select the safest permission.",
+      "They limit authority to the identity, purpose, and resource of one request."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What does strict JSON validation establish?",
+    "options": [
+      "That the user intended the requested action.",
+      "That the model resisted prompt injection.",
+      "That the proposal has an expected structure, not that it is authorized."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "When should the broker recheck authorization?",
+    "options": [
+      "At execution time, after planning and immediately before the side effect.",
+      "Only when the model is first initialized.",
+      "Only after the tool has completed."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which defense complements the broker boundary?",
+    "options": [
+      "Giving the agent a permanent administrator credential.",
+      "Least-privilege tool credentials and sandboxing.",
+      "Removing audit evidence to avoid storing data."
+    ],
+    "answer": 1
+  }
+]

@@ -1,5 +1,5 @@
 {
-  "count": 39,
+  "count": 42,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -163,6 +163,20 @@
       "path": "phases/03-prompt-injection/05-spotlighting-data-marking-and-delimiter-design/outputs/skill-evidence-framing-review.md"
     },
     {
+      "name": "skill-quarantined-model-broker",
+      "title": "Quarantined Model Broker Review",
+      "phase": "03",
+      "lesson": "06-quarantine-llm-and-capability-separation",
+      "path": "phases/03-prompt-injection/06-quarantine-llm-and-capability-separation/outputs/skill-quarantined-model-broker.md"
+    },
+    {
+      "name": "skill-prompt-injection-corpus-review",
+      "title": "Prompt-Injection Corpus Review",
+      "phase": "03",
+      "lesson": "07-prompt-injection-red-team-corpus",
+      "path": "phases/03-prompt-injection/07-prompt-injection-red-team-corpus/outputs/skill-prompt-injection-corpus-review.md"
+    },
+    {
       "name": "skill-output-sink-review",
       "title": "Model Output Sink Review",
       "phase": "04",
@@ -224,6 +238,13 @@
       "phase": "06",
       "lesson": "07-agent-memory-trust",
       "path": "phases/06-agents-tools-and-mcp/07-agent-memory-trust/outputs/skill-agent-memory-review.md"
+    },
+    {
+      "name": "skill-agent-action-evidence",
+      "title": "Agent Action Evidence Review",
+      "phase": "06",
+      "lesson": "08-audit-evidence-for-tool-actions",
+      "path": "phases/06-agents-tools-and-mcp/08-audit-evidence-for-tool-actions/outputs/skill-agent-action-evidence.md"
     },
     {
       "name": "skill-training-data-poisoning",

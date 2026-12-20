@@ -35,8 +35,8 @@ code, passing tests, a quiz, and a reusable output artifact.
 - ✅ 03 Direct injection across turns
 - ✅ 04 Indirect injection through documents and tool results
 - ✅ 05 Spotlighting, data marking, and delimiter design
-- ⬜ 06 Quarantine LLM and capability separation
-- ⬜ 07 Prompt-injection red-team corpus
+- ✅ 06 Quarantine LLM and capability separation
+- ✅ 07 Prompt-injection red-team corpus
 
 ## Phase 04 · Jailbreaks & Output Safety
 - ✅ 01 Output encoding for HTML, SQL, shell, and JSON
@@ -64,7 +64,7 @@ code, passing tests, a quiz, and a reusable output artifact.
 - ✅ 05 Cross-agent authorization and delegation
 - ✅ 06 Agent loop budgets and idempotency
 - ✅ 07 Agent memory trust and poisoning resistance
-- ⬜ 08 Audit evidence for tool actions
+- ✅ 08 Audit evidence for tool actions
 
 ## Phase 07 · Data Poisoning & Backdoors
 - ✅ 01 Label-flip poisoning

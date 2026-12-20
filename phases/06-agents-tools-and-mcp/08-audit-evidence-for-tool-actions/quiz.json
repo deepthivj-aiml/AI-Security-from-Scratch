@@ -1,0 +1,56 @@
+[
+  {
+    "question": "What should an action audit event primarily describe?",
+    "options": [
+      "The decision, actor, bounded action metadata, and outcome.",
+      "The full prompt and every retrieved document.",
+      "Only the model's natural-language explanation."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Why log an approval receipt identifier rather than its secret?",
+    "options": [
+      "The identifier can link to approval evidence without making the credential reusable.",
+      "The secret is safe once it is in JSON.",
+      "Receipt IDs eliminate the need to verify the approval."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What does a hash chain provide by itself?",
+    "options": [
+      "Confidentiality and writer authentication.",
+      "Tamper evidence relative to a trusted chain head.",
+      "Proof that the logged authorization was correct."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "How can the lab prevent unbounded in-memory growth?",
+    "options": [
+      "Use event-count and record-byte limits.",
+      "Store all prompts in a compressed field.",
+      "Hash the record and skip size checks."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Why reject unexpected record fields?",
+    "options": [
+      "To prevent accidental retention of unreviewed content such as raw prompts.",
+      "To make JSON parsing faster.",
+      "To guarantee the model cannot be prompt-injected."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is needed to detect whole-ledger replacement?",
+    "options": [
+      "A second copy in the same writable process.",
+      "An externally anchored signature or trusted append-only service.",
+      "A longer hash algorithm alone."
+    ],
+    "answer": 1
+  }
+]

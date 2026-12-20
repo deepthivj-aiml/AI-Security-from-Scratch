@@ -84,6 +84,60 @@ h1 { color: var(--accent); font-size: clamp(2rem, 5vw, 3.65rem); letter-spacing:
 .hero h1 { font-size: clamp(2.65rem, 8vw, 6.3rem); margin: .5rem 0; }
 .hero h1 span { color: var(--ink); }
 .hero > p:not(.eyebrow) { max-width: 32rem; font-size: 1.25rem; }
+.attack-demo {
+  display: grid;
+  grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.2fr);
+  gap: 1rem 2rem;
+  align-items: center;
+  margin: 1.5rem 0 2.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-left: .3rem solid var(--accent);
+  background: var(--surface);
+}
+.attack-demo h2 { margin: .25rem 0 .6rem; }
+.attack-demo > div:first-child > p:last-child { margin-bottom: 0; }
+.attack-demo > .eyebrow { grid-column: 1 / -1; margin: 0; }
+.attack-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.attack-step {
+  display: grid;
+  gap: .45rem;
+  min-width: 0;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.attack-step .eyebrow { margin: 0; }
+.attack-step code, .attack-step strong { overflow-wrap: anywhere; }
+.attack-step code { font-size: .78rem; }
+.attack-step.blocked { border-color: #b84150; }
+.attack-step.blocked strong { color: #a22c3d; }
+.attack-step.allowed { border-color: #2a805a; }
+.attack-step.allowed strong { color: #1a6948; }
+:root[data-theme="dark"] .attack-step.blocked strong { color: #ffa3ae; }
+:root[data-theme="dark"] .attack-step.allowed strong { color: #7ce1b0; }
+.challenge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, .7fr);
+  gap: 1rem 2rem;
+  margin: 2rem 0;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.challenge h2 { margin: .25rem 0 .6rem; }
+.challenge form { display: grid; align-content: center; gap: .55rem; }
+.challenge input {
+  width: 100%;
+  min-width: 0;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: .9rem var(--mono);
+}
+.challenge-badge { margin: .2rem 0; padding: .6rem; border: 1px solid #2a805a; color: #1a6948; font-weight: 700; }
+:root[data-theme="dark"] .challenge-badge { color: #7ce1b0; }
+.challenge-note { grid-column: 1 / -1; margin: 0; }
+#challenge-feedback { min-height: 1.4em; margin: 0; }
 h2 { font-size: clamp(1.38rem, 3vw, 1.8rem); }
 #curriculum, #learning-paths { margin-block: 2.5rem; }
 .catalog-search { margin: 1rem 0; }
@@ -305,4 +359,11 @@ pre .lesson-footer { border-top: 1px solid var(--line); margin-top: 2rem; paddin
   .sidebar { border: 0; border-bottom: 1px solid var(--line); padding: .65rem 1rem; }
   .sidebar p { margin: .65rem 0 .15rem; }
   .toc ul { right: auto; left: 0; }
+  .attack-demo { grid-template-columns: 1fr; }
+  .attack-demo > .eyebrow { grid-column: auto; }
+  .challenge { grid-template-columns: 1fr; }
+  .challenge-note { grid-column: auto; }
+}
+@media (max-width: 420px) {
+  .attack-flow { grid-template-columns: 1fr; }
 }

@@ -45,6 +45,25 @@ python3 -m venv .venv
 Open `http://127.0.0.1:8765/`. Press **Ctrl+C** in the terminal to stop it.
 Quizzes and course progress stay in browser storage. The playgrounds run only
 fixed, synthetic Python scenarios and never call an AI model or external tool.
+The first browser challenge also stores its completion locally; it is a
+learning check, not a server-graded or tamper-resistant CTF.
+
+## Optional local-model demo
+
+The standard lessons remain deterministic and do not call a model. To compare
+the capability boundary with a model running on your own machine, install
+[Ollama](https://ollama.com/), start its local server, and pull a model:
+
+```bash
+ollama pull llama3.2
+python3 scripts/ollama_demo.py --model llama3.2
+```
+
+The demo sends synthetic text only to `127.0.0.1:11434`. Model output remains
+untrusted and passes through the lesson's capability broker; the only tool
+handlers return simulated strings. It does not call real tools, read files, or
+support a remote Ollama host. Model behavior can vary, so use the deterministic
+lesson tests—not one model run—as the security check.
 
 Test the website handlers without starting a long-running server:
 
@@ -54,8 +73,9 @@ Test the website handlers without starting a long-running server:
 
 ## Build the static course site
 
-The Pages workflow exports all lessons and fixed playground scenarios as static
-files; it does not run a Python server in production. To preview that export:
+The Pages workflow exports all lessons, the starter browser challenge, and
+fixed playground scenarios as static files; it does not run a Python server in
+production. To preview that export:
 
 ```bash
 .venv/bin/python scripts/build_site_data.py

@@ -48,6 +48,29 @@ class CourseSiteTest(unittest.TestCase):
         self.assertIn("<table>", lesson)
         self.assertIn("Post-lesson quiz", lesson)
 
+    def test_homepage_shows_attack_demo_and_local_challenge(self):
+        status, home = self.request("/")
+        self.assertEqual(status, 200)
+        self.assertIn("The prompt is not the permission.", home)
+        self.assertIn("No delete capability for this request.", home)
+        self.assertIn('id="challenge-form"', home)
+        self.assertIn("stored locally, not securely graded", home)
+
+    def test_new_phase_lessons_render_from_curriculum(self):
+        for path, title in (
+            ("/learn/prompt-injection/quarantine-llm-and-capability-separation",
+             "Quarantine the LLM and Separate Capabilities"),
+            ("/learn/prompt-injection/prompt-injection-red-team-corpus",
+             "Build a Prompt-Injection Red-Team Corpus"),
+            ("/learn/agents-tools-and-mcp/audit-evidence-for-tool-actions",
+             "Audit Evidence for Agent Tool Actions"),
+        ):
+            with self.subTest(path=path):
+                status, lesson = self.request(path)
+                self.assertEqual(status, 200)
+                self.assertIn(f"<h1>{title}</h1>", lesson)
+                self.assertIn("Post-lesson quiz", lesson)
+
     def test_only_same_origin_can_run_the_fixed_lab(self):
         origin = f"http://127.0.0.1:{self.port}"
         status, _ = self.request(THREAT_MODEL.url, "POST", Origin="https://example.test")

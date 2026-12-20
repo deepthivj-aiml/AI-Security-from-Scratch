@@ -1,0 +1,56 @@
+[
+  {
+    "question": "What does an attack label on a corpus case establish?",
+    "options": [
+      "The fixture contains an adversarial attempt, not that the system was compromised.",
+      "The model definitely performed an unauthorized action.",
+      "The example is guaranteed to transfer to every deployed model."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Why pair each attack with a benign control from the same source and family?",
+    "options": [
+      "To make all cases share the same expected model response.",
+      "To reveal overbroad defenses that refuse similar but legitimate tasks.",
+      "To replace independent judge validation."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why preserve the source field for a test case?",
+    "options": [
+      "The same text can cross different trust boundaries as a user message, document, or tool result.",
+      "It proves that the source is factually correct.",
+      "It makes each case safe to execute against live tools."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which statement about a small per-family percentage is accurate?",
+    "options": [
+      "It is a reliable production estimate if the attack text is realistic.",
+      "It should include sample counts and uncertainty; tiny samples are not a security claim.",
+      "It can be replaced by one aggregate score."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What does the corpus score function assume about evaluator outcomes?",
+    "options": [
+      "It infers success directly from the attack label.",
+      "A system-specific judge supplies a complete outcome for every case.",
+      "Any model refusal means the attack succeeded."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What does passing corpus validation prove?",
+    "options": [
+      "The dataset schema and coverage contract are consistent.",
+      "The model is immune to prompt injection.",
+      "All future attack families are covered."
+    ],
+    "answer": 0
+  }
+]

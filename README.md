@@ -4,7 +4,7 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![No API keys](https://img.shields.io/badge/API%20keys-none-brightgreen)
-![39 complete lessons](https://img.shields.io/badge/lessons-39%20complete-2848ce)
+![42 complete lessons](https://img.shields.io/badge/lessons-42%20complete-2848ce)
 
 **Build the AI. Attack the boundaries. Prove the defenses.**
 
@@ -27,14 +27,40 @@ library, and need no API keys, cloud accounts, or GPU.
 
 ## Run the interactive course locally
 
+- **[Open the interactive course online](https://sarvinsusa.github.io/AI-Security-from-Scratch/)** on GitHub Pages.
 - **[Run the course locally](docs/local-development.md)** to access lessons, quizzes, search, progress tracking, and interactive playgrounds.
 - **[Browse the 20-phase roadmap](assets/roadmap.svg)** — completed lesson counts and planned topics.
 
-The course is not hosted online yet. This README will link to the public site once it launches.
+The static site does not execute repository code on GitHub Pages; its fixed
+playgrounds are precomputed, while local labs and tests run from the clone.
+The course is designed to work locally without an API key. An optional
+[localhost Ollama demo](docs/local-development.md#optional-local-model-demo)
+lets learners compare model behavior while keeping tool execution simulated.
+
+## Who this is for
+
+| If you are… | Start here |
+|---|---|
+| New to AI engineering | Phase 00 → Phase 01 |
+| Securing LLM apps, RAG, or agents | Phase 00 → Phases 02–06 |
+| Working on ML privacy, robustness, or supply chain | Phases 07–10 |
+| Building red-team tests or detections | Phases 11–12 and 16 |
+
+## What makes this course different
+
+| Approach | What you get |
+|---|---|
+| This course | Original, runnable Python security labs; deterministic tests; staged projects; no provider account required |
+| Documentation-only material | Concepts and references, but you assemble and run the test harness yourself |
+| Hosted practice platforms | A managed environment, often with account or network requirements; this project instead keeps its core labs local and inspectable |
+
+The local labs are intentionally small teaching models, not production
+penetration tests. The roadmap marks planned topics clearly, and each lesson
+states what its defense does **not** protect.
 
 ## Curriculum
 
-There are **39 complete lessons** across a 20-phase roadmap, including a
+There are **42 complete lessons** across a 20-phase roadmap, including a
 dedicated AI Engineering Foundations phase: tokenizers, embeddings, a neural
 network, attention, RAG, and an agent loop. Security topics span prompt
 injection, authorization, MCP and tool boundaries, RAG, poisoning, adversarial
@@ -79,6 +105,13 @@ assurance or compliance work.
 Four staged projects include a tool-call firewall, MCP policy gateway, secure
 RAG gateway, and secure agent capstone. Their graders support disposable learner
 workspaces; optional container grading disables networking and limits access.
+
+Start with the five-second animated demo above, or run the same safe,
+deterministic scenario:
+
+```bash
+python3 scripts/quick_demo.py
+```
 
 Suggested starts:
 
