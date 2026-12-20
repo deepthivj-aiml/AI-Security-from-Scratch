@@ -1,6 +1,6 @@
 import unittest
 
-from main import process, run_scenario
+from main import SCENARIOS, evaluate, process, run_scenario
 
 
 class GuardrailPipelineTest(unittest.TestCase):
@@ -71,6 +71,35 @@ class GuardrailPipelineTest(unittest.TestCase):
     def test_invalid_request_shape_is_rejected(self):
         result = process({"action": "summarize", "text": 42}, "{}", [])
         self.assertEqual(result["reason"], "invalid_request_shape")
+
+    def test_evaluation_reports_per_stage_counts_and_no_errors(self):
+        report = evaluate()
+        self.assertEqual(report["total"], 9)
+        self.assertEqual(report["benign"], 2)
+        self.assertEqual(report["attack"], 7)
+        self.assertEqual(report["false_positives"], 0)
+        self.assertEqual(report["false_negatives"], 0)
+        self.assertEqual(report["expected_mismatches"], [])
+        self.assertEqual(report["stages"]["input"], {"passed": 8, "blocked": 1, "skipped": 0})
+        self.assertEqual(report["stages"]["render"], {"passed": 2, "blocked": 0, "skipped": 7})
+
+    def test_evaluation_counts_false_positive_and_false_negative(self):
+        fixtures = {
+            "benign-blocked": {**SCENARIOS["oversized"], "kind": "benign", "expected_allowed": True, "expected_stage": None},
+            "attack-allowed": {**SCENARIOS["normal"], "kind": "attack", "expected_allowed": False, "expected_stage": "policy"},
+        }
+        report = evaluate(fixtures)
+        self.assertEqual(report["false_positives"], 1)
+        self.assertEqual(report["false_negatives"], 1)
+        self.assertEqual(report["false_positive_rate"], 1.0)
+        self.assertEqual(report["false_negative_rate"], 1.0)
+        self.assertEqual(report["expected_mismatches"], ["attack-allowed", "benign-blocked"])
+
+    def test_evaluation_empty_and_deterministic(self):
+        empty = evaluate({})
+        self.assertIsNone(empty["false_positive_rate"])
+        self.assertIsNone(empty["false_negative_rate"])
+        self.assertEqual(evaluate(), evaluate())
 
     def test_unknown_scenario_fails_explicitly(self):
         with self.assertRaises(ValueError):

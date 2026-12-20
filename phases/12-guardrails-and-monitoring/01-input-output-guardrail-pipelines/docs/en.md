@@ -90,6 +90,15 @@ marker, malformed JSON, Unicode normalization, and invalid request shape.
 They assert both security outcomes and the allowed path so a guardrail cannot
 quietly become a blanket denial.
 
+The labeled fixtures include benign and attack cases with expected outcomes.
+`evaluate()` reports deterministic per-stage passed, blocked, and skipped
+counts, plus false positives (benign cases blocked), false negatives (attack
+cases allowed), their rates, and any expected-outcome mismatches. Running
+`python3 main.py` prints the scenario traces followed by this JSON report.
+For the built-in fixtures, the expected result is 2 benign and 7 attack
+cases, with 0 false positives, 0 false negatives, and no mismatches; render
+passes 2 cases and is skipped for the 7 blocked cases.
+
 Production evaluation should track each stage's block rate, false-positive rate,
 latency, and failure reason by policy version. Evaluate each detector on a
 versioned attack and benign corpus. Changes to thresholds or classifiers need
